@@ -632,9 +632,7 @@ max_files = 0
 
 <del>'''2.''' Run:</del>
 
-<del>{{CodeSelect|code=
-sudo nano /etc/apparmor.d/usr.bin.passt
-}}</del>
+<del><code>sudo nano /etc/apparmor.d/usr.bin.passt</code></del>
 
 <del>'''3.''' Press and hold <code>Ctrl+K</code> until the file is empty.</del>
 
@@ -663,9 +661,7 @@ profile passt /usr/bin/passt{,.avx2} flags=(unconfined) {
 
 <del>'''7.''' Reload AppArmor configuration by running:</del>
 
-<del>{{CodeSelect|code=
-sudo systemctl restart apparmor.service
-}}</del>
+<del><code>sudo systemctl restart apparmor.service</code></del>
 
 <del>'''8.''' Done.</del>
 
