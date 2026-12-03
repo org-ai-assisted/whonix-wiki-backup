@@ -1595,6 +1595,36 @@ This guide explains how to configure and use shared folders in {{project_name_sh
 '''Warning:''' Deleting files within the shared folder will move them to a hidden sub-directory called <code>.Trash-1000</code>. Make sure you reveal it and promptly delete it on the host to avoid data leakage across different VM sessions.
 }}
 
+<div class="toccolours mw-collapsible mw-collapsed">
+Permission model: single shared folder versus per-VM and per-account isolation
+<div class="mw-collapsible-content">
+
+The manual setup documented on this page uses a single shared folder. A developer-only {{project_name_short}}-Host preview package (not yet shipped on any testers or production system) instead gives each virtual machine its own host subtree, isolated per account. The table below compares the older single-folder permission approach with that per-VM and per-account proposal.
+
+{| class="wikitable"
+|-
+! Aspect !! Old: single shared folder !! New proposal: per-VM and per-account isolation (developer preview)
+|-
+| Host layout || One directory <code>/mnt/shared</code> shared by every VM and every account || <code>/mnt/shared/&lt;vm-name&gt;/&lt;account-name&gt;/</code> -- one subtree per VM, one subdirectory per account
+|-
+| Permissions || World-readable and world-writable (<code>0777</code>), or a dedicated group at mode <code>2770</code> || Each account subdirectory <code>0700</code>, owned by that account; no world access
+|-
+| Guest-to-guest isolation || None -- one VM's share is reachable by every other VM || Each VM is attached only its own subtree; no VM can reach another VM's files
+|-
+| Account isolation within a VM || None -- every group member can read every other member's files || Each account reaches only its own <code>0700</code> subdirectory
+|-
+| Shared group || Required (every account joined) || None
+|-
+| Mount hardening (guest) || Not specified || <code>nosuid,nodev,noexec,nosymfollow</code>
+|-
+| Transports || -- || Both <code>virtio-9p</code> (default) and <code>virtiofs</code> (opt-in)
+|-
+| Status || Older approach || Developer preview, not yet shipped to testers or production
+|}
+
+</div>
+</div>
+
 Follow these steps to transfer data between the guest and host. It is recommended to create or assign a unique directory per snapshot to keep shared content from different security domains separate.
 
 {{IconSet|h1|1}} Select a folder sharing method.
