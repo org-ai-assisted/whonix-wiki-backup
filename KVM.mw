@@ -608,6 +608,13 @@ max_files = 0
 
 == Loosen AppArmor restrictions on passt ==
 {{mbox
+| type    = warning
+| image   = [[File:Ambox_warning_pn.svg.png|40px]]
+| text    = '''Unreviewed, TODO test:''' The instructions in this section are unreviewed and have not been verified against current Ubuntu releases. They may be obsolete or unnecessary, and following them can reduce the security of the host OS. '''Do not follow them until they have been tested and reviewed.''' The original steps are struck through below for this reason.
+}}
+
+<del>
+{{mbox
 | type    = notice
 | image   = [[File:Ambox_notice.png|40px|alt=Info]]
 | text    = <u>Host OS-specific notice:</u> These steps are only known to be necessary on hosts running Ubuntu 26.04 LTS and higher. Skip this section if you are using a different host OS such as Debian or Kicksecure, or if you are using an older version of Ubuntu.
@@ -664,6 +671,7 @@ sudo systemctl restart apparmor.service
 '''8.''' Done.
 
 The process of loosening AppArmor restrictions on <code>passt</code> is now complete.
+</del>
 
 == Image File Installation ==
 The XML files are configured to use newly created user level path <code>~/.local/share/libvirt/images</code> instead of the default storage location of <code>/var/lib/libvirt/images</code>. The image files can be moved or copied, depending on storage constraints.
