@@ -613,35 +613,34 @@ max_files = 0
 | text    = '''Unreviewed, TODO test:''' The instructions in this section are unreviewed and have not been verified against current Ubuntu releases. They may be obsolete or unnecessary, and following them can reduce the security of the host OS. '''Do not follow them until they have been tested and reviewed.''' The original steps are struck through below for this reason.
 }}
 
-<del>
 {{mbox
 | type    = notice
 | image   = [[File:Ambox_notice.png|40px|alt=Info]]
-| text    = <u>Host OS-specific notice:</u> These steps are only known to be necessary on hosts running Ubuntu 26.04 LTS and higher. Skip this section if you are using a different host OS such as Debian or Kicksecure, or if you are using an older version of Ubuntu.
+| text    = <del><u>Host OS-specific notice:</u> These steps are only known to be necessary on hosts running Ubuntu 26.04 LTS and higher. Skip this section if you are using a different host OS such as Debian or Kicksecure, or if you are using an older version of Ubuntu.</del>
 }}
 
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
 | text    =
-'''Warning:''' These instructions may slightly reduce the security of the host OS.
+<del>'''Warning:''' These instructions may slightly reduce the security of the host OS.</del>
 }}
 
-Whonix-KVM uses <code>passt</code> to provide networking services to Whonix VMs. Due to a difficult-to-fix AppArmor configuration bug, <code>passt</code> does not function properly on Ubuntu hosts, and will deny Internet access to Whonix by default. <ref>https://forums.whonix.org/t/whonix-gateway-connects-to-tor-however-whonix-workstation-does-not/23334/17</ref> To fix this:
+<del>Whonix-KVM uses <code>passt</code> to provide networking services to Whonix VMs. Due to a difficult-to-fix AppArmor configuration bug, <code>passt</code> does not function properly on Ubuntu hosts, and will deny Internet access to Whonix by default. <ref>https://forums.whonix.org/t/whonix-gateway-connects-to-tor-however-whonix-workstation-does-not/23334/17</ref> To fix this:</del>
 
 {{Box|text=
-'''1.''' Open a terminal on the host.
+<del>'''1.''' Open a terminal on the host.</del>
 
-'''2.''' Run:
+<del>'''2.''' Run:</del>
 
-{{CodeSelect|code=
+<del>{{CodeSelect|code=
 sudo nano /etc/apparmor.d/usr.bin.passt
-}}
+}}</del>
 
-'''3.''' Press and hold <code>Ctrl+K</code> until the file is empty.
+<del>'''3.''' Press and hold <code>Ctrl+K</code> until the file is empty.</del>
 
-'''4.''' Paste the following text into the file:
+<del>'''4.''' Paste the following text into the file:</del>
 
-<pre>
+<del><pre>
 # This profile allows everything and only exists to give the
 # application a name instead of having the label "unconfined"
 
@@ -655,23 +654,22 @@ profile passt /usr/bin/passt{,.avx2} flags=(unconfined) {
   # Site-specific additions and overrides. See local/README for details.
   include if exists <local/usr.bin.passt>
 }
-</pre>
+</pre></del>
 }}
 
-'''5.''' Save the file with <code>Ctrl+S</code>.
+<del>'''5.''' Save the file with <code>Ctrl+S</code>.</del>
 
-'''6.''' Close the file with <code>Ctrl+X</code>.
+<del>'''6.''' Close the file with <code>Ctrl+X</code>.</del>
 
-'''7.''' Reload AppArmor configuration by running:
+<del>'''7.''' Reload AppArmor configuration by running:</del>
 
-{{CodeSelect|code=
+<del>{{CodeSelect|code=
 sudo systemctl restart apparmor.service
-}}
+}}</del>
 
-'''8.''' Done.
+<del>'''8.''' Done.</del>
 
-The process of loosening AppArmor restrictions on <code>passt</code> is now complete.
-</del>
+<del>The process of loosening AppArmor restrictions on <code>passt</code> is now complete.</del>
 
 == Image File Installation ==
 The XML files are configured to use newly created user level path <code>~/.local/share/libvirt/images</code> instead of the default storage location of <code>/var/lib/libvirt/images</code>. The image files can be moved or copied, depending on storage constraints.
