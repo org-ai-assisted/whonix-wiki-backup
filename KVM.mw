@@ -607,65 +607,50 @@ max_files = 0
 * Done
 
 == Loosen AppArmor restrictions on passt ==
+
 {{mbox
 | type    = warning
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
-| text    = '''Unreviewed, TODO test:''' The instructions in this section are unreviewed and have not been verified against current Ubuntu releases. They may be obsolete or unnecessary, and following them can reduce the security of the host OS. '''Do not follow them until they have been tested and reviewed.''' The original steps are struck through below for this reason.
+| text    = '''Unreviewed, TODO test:''' These instructions have not yet been independently reviewed or verified.
 }}
 
 {{mbox
 | type    = notice
 | image   = [[File:Ambox_notice.png|40px|alt=Info]]
-| text    = <del><u>Host OS-specific notice:</u> These steps are only known to be necessary on hosts running Ubuntu 26.04 LTS and higher. Skip this section if you are using a different host OS such as Debian or Kicksecure, or if you are using an older version of Ubuntu.</del>
+| text    = <u>Host OS-specific notice:</u> This step is only needed on hosts where <code>passt</code> loses network connectivity under its default (enforced) AppArmor profile. This has been observed on Ubuntu 26.04 LTS and higher, which ships a newer <code>passt</code> and enables the <code>kernel.apparmor_restrict_unprivileged_userns</code> restriction. On Debian and {{project_name_short}} hosts the enforced profile works correctly end to end, so this step is '''not''' required there -- skip it.
 }}
 
-{{mbox
-| image   = [[File:Ambox_warning_pn.svg.png|40px]]
-| text    =
-<del>'''Warning:''' These instructions may slightly reduce the security of the host OS.</del>
-}}
+{{project_name_short}} KVM uses <code>passt</code> for host networking. A recent <code>passt</code> change to how it detaches its user namespace makes it open files that AppArmor sees as a "disconnected path" and denies, which breaks networking (for example {{project_name_gateway_short}} cannot reach Tor). This was fixed upstream by adding the <code>attach_disconnected</code> profile flag. <ref>passt commit <code>032f082</code> "apparmor: Fixes for new user namespace detaching procedure" (2026-10-02): https://passt.top/passt/commit/?id=032f082ffad094649066fa94822c5a78a246a766 -- Debian bug: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1149683 -- originally reported at https://forums.whonix.org/t/whonix-gateway-connects-to-tor-however-whonix-workstation-does-not/23334/17</ref>
 
-<del>Whonix-KVM uses <code>passt</code> to provide networking services to Whonix VMs. Due to a difficult-to-fix AppArmor configuration bug, <code>passt</code> does not function properly on Ubuntu hosts, and will deny Internet access to Whonix by default. <ref>https://forums.whonix.org/t/whonix-gateway-connects-to-tor-however-whonix-workstation-does-not/23334/17</ref> To fix this:</del>
+The simplest fix is to '''update <code>passt</code>''' to version <code>0.0~git20261002.cba3570</code> or newer, which already ships the corrected profile -- then nothing below is needed. Only if your host is stuck on an older <code>passt</code>, apply the flag manually as shown. This keeps the profile fully enforced; it does '''not''' make <code>passt</code> unconfined.
 
 {{Box|text=
-<del>'''1.''' Open a terminal on the host.</del>
+'''1.''' Open the <code>passt</code> AppArmor profile with root rights.
 
-<del>'''2.''' Run:</del>
+{{Open with root rights|filename=/etc/apparmor.d/usr.bin.passt}}
 
-<del><code>sudo nano /etc/apparmor.d/usr.bin.passt</code></del>
+'''2.''' Find the profile header line:
 
-<del>'''3.''' Press and hold <code>Ctrl+K</code> until the file is empty.</del>
+<pre>
+profile passt /usr/bin/passt{,.avx2} {
+</pre>
 
-<del>'''4.''' Paste the following text into the file:</del>
+'''3.''' Add <code>flags=(attach_disconnected)</code> to that line so it reads:
 
-<del><pre>
-# This profile allows everything and only exists to give the
-# application a name instead of having the label "unconfined"
+<pre>
+profile passt /usr/bin/passt{,.avx2} flags=(attach_disconnected) {
+</pre>
 
-abi <abi/5.0>,
-includes <tunables/global>
+<u>Note:</u> This flag must be set on the profile header line shown above. It cannot be added through <code>/etc/apparmor.d/local/usr.bin.passt</code>, because that include file can only add rules, not set header flags.
 
-profile passt /usr/bin/passt{,.avx2} flags=(unconfined) {
-  userns,
-  @{exec_path} mr,
+'''4.''' Save the file.
 
-  # Site-specific additions and overrides. See local/README for details.
-  include if exists <local/usr.bin.passt>
-}
-</pre></del>
+'''5.''' Reload the profile:
+
+<code>sudo apparmor_parser -r /etc/apparmor.d/usr.bin.passt</code>
+
+'''6.''' Done.
 }}
-
-<del>'''5.''' Save the file with <code>Ctrl+S</code>.</del>
-
-<del>'''6.''' Close the file with <code>Ctrl+X</code>.</del>
-
-<del>'''7.''' Reload AppArmor configuration by running:</del>
-
-<del><code>sudo systemctl restart apparmor.service</code></del>
-
-<del>'''8.''' Done.</del>
-
-<del>The process of loosening AppArmor restrictions on <code>passt</code> is now complete.</del>
 
 == Image File Installation ==
 The XML files are configured to use newly created user level path <code>~/.local/share/libvirt/images</code> instead of the default storage location of <code>/var/lib/libvirt/images</code>. The image files can be moved or copied, depending on storage constraints.
