@@ -617,15 +617,19 @@ max_files = 0
 {{mbox
 | type    = notice
 | image   = [[File:Ambox_notice.png|40px|alt=Info]]
-| text    = <u>Host OS-specific notice:</u> This step is only needed on hosts where <code>passt</code> loses network connectivity under its default (enforced) AppArmor profile. This has been observed on Ubuntu 26.04 LTS and higher, which ships a newer <code>passt</code> and enables the <code>kernel.apparmor_restrict_unprivileged_userns</code> restriction. On Debian and {{project_name_short}} hosts the enforced profile works correctly end to end, so this step is '''not''' required there -- skip it.
+| text    = <u>Host OS-specific notice:</u> This step is only needed on hosts where <code>passt</code> loses network connectivity under its default (enforced) AppArmor profile. This has been observed on Ubuntu 26.04 LTS (which ships passt <code>0.0~git20260120</code>). On Debian or Kicksecure hosts running the <code>passt</code> version from their stable repositories, the enforced profile works correctly end to end, so this step is '''not''' required there -- skip it. If unsure, apply it only after you actually observe broken connectivity.
 }}
 
-{{project_name_short}} KVM uses <code>passt</code> for host networking. A recent <code>passt</code> change to how it detaches its user namespace makes it open files that AppArmor sees as a "disconnected path" and denies, which breaks networking (for example {{project_name_gateway_short}} cannot reach Tor). This was fixed upstream by adding the <code>attach_disconnected</code> profile flag. <ref>passt commit <code>032f082</code> "apparmor: Fixes for new user namespace detaching procedure" (2026-10-02): https://passt.top/passt/commit/?id=032f082ffad094649066fa94822c5a78a246a766 -- Debian bug: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1149683 -- originally reported at https://forums.whonix.org/t/whonix-gateway-connects-to-tor-however-whonix-workstation-does-not/23334/17</ref>
+{{project_name_short}} KVM uses <code>passt</code> for host networking. When <code>passt</code> detaches its own user namespace, the default (enforced) AppArmor profile on some hosts denies accesses <code>passt</code> needs, and networking breaks silently: <code>passt</code> starts with no error, but for example {{project_name_gateway_short}} cannot reach Tor. Upstream fixed this in the shipped profile. <ref>passt commit <code>032f082</code> "apparmor: Fixes for new user namespace detaching procedure" (2026-10-02), first released in passt <code>0.0~git20261002.cba3570</code>: https://passt.top/passt/commit/?id=032f082ffad094649066fa94822c5a78a246a766 -- a related write-permission denial on newer <code>passt</code> is Debian bug #1149683: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1149683 -- the unconfined-profile workaround this section replaces originated at https://forums.whonix.org/t/whonix-gateway-connects-to-tor-however-whonix-workstation-does-not/23334</ref>
 
-The simplest fix is to '''update <code>passt</code>''' to version <code>0.0~git20261002.cba3570</code> or newer, which already ships the corrected profile -- then nothing below is needed. Only if your host is stuck on an older <code>passt</code>, apply the flag manually as shown. This keeps the profile fully enforced; it does '''not''' make <code>passt</code> unconfined.
+Upstream's fix has two parts in the <code>passt</code> AppArmor profile: it adds the <code>attach_disconnected</code> flag to the profile header, so AppArmor can mediate the "disconnected" paths <code>passt</code> opens after detaching its namespace instead of denying them; and on newer <code>passt</code> it also grants write access to <code>/proc/<pid>/uid_map</code>, <code>/proc/<pid>/gid_map</code> and <code>/proc/<pid>/setgroups</code>.
+
+'''The recommended fix is to update <code>passt</code>''' to version <code>0.0~git20261002.cba3570</code> or newer, which already ships the corrected profile -- then nothing below is needed. Note that Ubuntu 26.04 LTS currently stays on the older <code>0.0~git20260120</code> snapshot, so updating may not be possible there yet; in that case apply the manual change below.
+
+The manual change keeps the profile '''enforced''' -- it does '''not''' make <code>passt</code> unconfined. Be aware that <code>attach_disconnected</code> is not cost-free: <code>apparmor.d(5)</code> documents it as a loosening ("this mode is unsafe and can result in aliasing and access to objects that should not be allowed"). It is far narrower than running <code>passt</code> unconfined, and it is exactly what upstream now ships, which is why it is preferred over the old unconfined-replacement approach.
 
 {{Box|text=
-'''1.''' Open the <code>passt</code> AppArmor profile with root rights.
+'''1.''' On the host, open the <code>passt</code> AppArmor profile with root rights.
 
 {{Open with root rights|filename=/etc/apparmor.d/usr.bin.passt}}
 
@@ -651,6 +655,8 @@ profile passt /usr/bin/passt{,.avx2} flags=(attach_disconnected) {
 
 '''6.''' Done.
 }}
+
+<u>Note:</u> On a newer <code>passt</code> (upstream commit <code>7bf1595</code>, August 2026, or later) that still fails with <code>Couldn't configure user mappings</code> after the flag is added, the profile additionally needs write access to the user-namespace map files noted above. Rather than edit further by hand, update <code>passt</code> to <code>0.0~git20261002.cba3570</code> or newer, which includes all of these changes.
 
 == Image File Installation ==
 The XML files are configured to use newly created user level path <code>~/.local/share/libvirt/images</code> instead of the default storage location of <code>/var/lib/libvirt/images</code>. The image files can be moved or copied, depending on storage constraints.
