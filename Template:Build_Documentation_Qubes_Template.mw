@@ -22,177 +22,191 @@ Example:
 [[Category:Templates]]
 </noinclude><includeonly>Using <code>qubes-builderv2</code> is mostly [[Unspecific|unspecific to {{project_name_short}}]]. Building Qubes templates is primarily Qubes specific. The steps to build a Qubes Debian template, a Qubes Fedora template, or any other community template are similar. The [[Self_Support_First_Policy|Self Support First Policy]] and [[Reporting_Bugs#Generic_Bug_Reproduction|Generic Bug Reproduction]] apply.
 
+{{Expand_or_Collapse_All}}
+
 == Build Methods ==
 
-<code>qubes-builderv2</code> supports several build executors. Two are relevant here.
+<code>qubes-builderv2</code> supports several build executors. Two are relevant here. Choose the tab for the executor you want to use.
 
-* '''Qubes executor''': Builds inside Qubes OS using a Fedora-based App Qube. This is the method documented step by step below.
-* '''Docker executor''': Builds on any Linux host or virtual machine, for example Debian or Fedora, inside or outside Qubes OS. Upstream recommends Docker as a good default. See the [https://github.com/QubesOS/qubes-builderv2/blob/main/README.md qubes-builderv2 README] for Docker executor setup.
+* '''Qubes executor''': Builds inside Qubes OS using a Fedora-based App Qube, following upstream Qubes.
+* '''Docker executor''': Builds on any Linux host or virtual machine (for example Debian or Fedora), inside or outside Qubes OS. Upstream recommends Docker as a good default. The host operating system does not fundamentally matter.
 
-The host operating system does not fundamentally matter for the Docker executor, which works on any Linux host.
+{{Tab
+|type=controller
+|id=qubes-template-executor
+|content=
+{{Tab
+|active=true
+|id=qubes-template-executor
+|addToClass=info-box active
+|title==== Qubes executor ===
+|content=
+The '''Qubes executor''' builds inside Qubes OS using a Fedora-based App Qube. This is the method documented step by step here.
 
-== Fedora Version for the Qubes Executor ==
+'''Fedora template version''' (Qubes executor only):
+* There might be various Qubes Fedora Template versions.
+* The version used at the time of writing was <code>{{version-fedora-build-qubes-template}}</code>. There might be a newer version by the time you read this; please check.
+* The {{project_name_short}} Qubes template has no special Qubes Fedora Template version requirements. Use the same version that Qubes upstream uses and/or recommends.
+* Wiki editors: update the version by editing [https://www.kicksecure.com/wiki/Template:Version-fedora-build-qubes-template Template:version-fedora-build-qubes-template] on the Kicksecure wiki.
 
-The Fedora version notes below apply only to the '''Qubes executor''' (building inside Qubes OS with a Fedora-based App Qube). They do not apply to the Docker executor.
-* '''Multiple versions exist''': There might be various Fedora Template versions.
-* '''Current version at time of writing''': The Qubes Fedora Template version used at the time of writing this wiki page was <code>{{version-fedora-build-qubes-template}}</code>.
-* '''Check for newer versions''': There might be a newer Qubes Fedora Template version by the time you are reading this. Please check if there is already a newer Fedora Template version.
-* '''No special requirements''': The {{project_name_short}} Qubes template does not have any special Qubes Fedora Template version requirements.
-* '''Follow Qubes upstream recommendations''': The same Qubes Fedora Template version that Qubes upstream uses and/or recommends can be used.
-* '''Wiki editors notice''': The version number can be updated by editing [https://www.kicksecure.com/wiki/Template:Version-fedora-build-qubes-template Template:version-fedora-build-qubes-template] on the Kicksecure wiki.
+For the purposes of this document, assume the <code>default-dvm</code> uses <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code>.
 
-== Setting up qubes-builderv2 ==
+'''1.''' Install dependencies into the Fedora template.
 
-The steps below describe the '''Qubes executor''' method. It uses a Fedora-based App Qube for building the {{project_name_short}} template, following upstream Qubes, which uses Fedora-based App Qubes to build Qubes Templates. To build on another host or outside Qubes OS, use the Docker executor instead (see the [https://github.com/QubesOS/qubes-builderv2/blob/main/README.md qubes-builderv2 README]).
-
-Determine which Fedora template is used for the <code>default-dvm</code> DVM template. For the purposes of this document, we will assume it is <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code>.
-
-=== Installing dependencies ===
-
-1. Launch a terminal in the <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code> template.
-
-2. Install all dependencies for <code>qubes-builderv2</code> into the template. The dependencies are listed at:
-
+Launch a terminal in the <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code> template and install all packages listed in both dependency files:
 * https://github.com/QubesOS/qubes-builderv2/blob/main/dependencies-fedora.txt
 * https://github.com/QubesOS/qubes-builderv2/blob/main/dependencies-fedora-qubes-executor.txt
 
-All packages from both lists must be installed.
-
-3. Ensure <code>git</code> is installed by running the following command:
+Also ensure <code>git</code> is installed:
 
 {{CodeSelect|code=
 sudo dnf install git
 }}
 
-4. Shut down the template once you have completed installing all dependencies.
+Shut down the template once finished.
 
-=== Prepare App Qube ===
+'''2.''' Create an App Qube for running the builder.
 
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
-| text    = '''Warning:''' It is not recommended to reuse an existing App Qube for running the template build. You will be transferring the built template to dom0 and installing it when you are complete. If the App Qube used for running the builder is compromised, the template may become compromised as well.
+| text    = '''Warning:''' Do not reuse an existing App Qube for the build. The built template is transferred to dom0 and installed; if the build App Qube is compromised, the template may be compromised as well.
 }}
 
-'''1.''' Create a new App Qube for running <code>qubes-builderv2</code>.
+Create a new App Qube, called <code>work-qubesos</code> in this document, with its Template set to <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code>. Using Qube Manager, set its private disk space to something reasonably large (32 GB works).
 
-You can name this qube anything you want; we will call it <code>work-qubesos</code> in this document. Ensure the Template is set to <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code>.
+'''3.''' Create the build DVM Template.
 
-'''2.''' Increase <code>qubes-builderv2</code> disk space.
+Clone the <code>default-dvm</code> Template and name it <code>qubes-builder-dvm</code>. Increase its private storage to ''at least'' 30 GB (more is preferable). Start a terminal in the <code>qubes-builder-dvm</code> '''Template''' for the next step.
 
-Using Qube Manager, set the private disk space for <code>work-qubesos</code> to something reasonably large. 32 GB should work.
+'''4.''' Configure dom0 policy.
 
-'''3.''' Clone the <code>default-dvm</code> Template and name it <code>qubes-builder-dvm</code>.
-
-This DVM Template will be used for fetching and building code.
-
-'''4.''' Increase <code>qubes-builder-dvm</code> disk space.
-
-Once the Template is cloned, adjust its settings with Qubes Manager and increase the private storage space to ''at least'' 30 GB (more is preferable).
-
-'''5.''' Once that's done, start a terminal in the <code>qubes-builder-dvm</code> '''Template''', then set it aside for use later.
-
-=== dom0 Setup ===
-
-'''1.''' Open a dom0 terminal and run:
+In a dom0 terminal:
 
 {{CodeSelect|code=
 sudo nano /etc/qubes/policy.d/50-qubesbuilder.policy
 }}
 
-'''2.''' Paste.
+Paste the contents of https://github.com/QubesOS/qubes-builderv2/blob/main/rpc/policy/50-qubesbuilder.policy into this file. If you chose names other than <code>work-qubesos</code> or <code>qubes-builder-dvm</code>, adjust the VM names accordingly. Save and exit.
 
-Type the contents of https://github.com/QubesOS/qubes-builderv2/blob/main/rpc/policy/50-qubesbuilder.policy into this file. (Note: If you have chosen names other than <code>work-qubesos</code> or <code>qubes-builder-dvm</code> for your qubes, you must adjust this configuration file to specify the correct VM names.)
+'''5.''' Configure bind-dirs in the <code>qubes-builder-dvm</code> Template.
 
-'''3.''' Save.
-
-Save your changes with <code>Ctrl+S</code> and exit with <code>Ctrl+X</code>.
-
-=== qubes-builder-dvm setup ===
-Inside <code>qubes-builder-dvm</code> Template
-
-'''1.''' Create folders.
+Create the folders:
 
 {{CodeSelect|code=
 sudo mkdir -p /rw/bind-dirs/builder /rw/config/qubes-bind-dirs.d
 }}
 
-'''2.''' Open bind-dirs configuration file.
+Open the bind-dirs configuration file:
 
 {{CodeSelect|code=
 sudo nano /rw/config/qubes-bind-dirs.d/builder.conf
 }}
 
-'''3.''' Paste.
+Add this line, then save:
 
 {{CodeSelect|code=
 binds+=('/builder')
 }}
 
-'''4.''' Save.
-
-'''5.''' Open rc.local file.
+Open the rc.local file:
 
 {{CodeSelect|code=
 sudo nano /rw/config/rc.local
 }}
 
-'''6.''' Paste.
+Add this line, then save:
 
 {{CodeSelect|code=
 mount /builder -o dev,suid,remount
 }}
 
-'''7.''' Save.
+Shut down the Template.
 
-'''8.''' Shut down the Template.
+'''6.''' Set the default DispVM for the build App Qube.
 
-=== dom0 Setup Continued ===
-'''1.''' In a dom0 terminal, run:
+In a dom0 terminal:
 
 {{CodeSelect|code=
 qvm-prefs work-qubesos default_dispvm qubes-builder-dvm
 }}
 
-Once this is done, all configuration should be complete, and you are now ready to install and use <code>qubes-builderv2</code>.
+'''7.''' Get qubes-builderv2.
 
-=== Installing qubes-builderv2 ===
+Ensure <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code>, <code>qubes-builder-dvm</code>, and <code>work-qubesos</code> are all shut down, then start <code>work-qubesos</code> and open a terminal. Continue with [[#Get and Verify qubes-builderv2|Get and Verify qubes-builderv2]] below, running the commands inside <code>work-qubesos</code>.
+}}
+{{Tab
+|id=qubes-template-executor
+|addToClass=info-box
+|title==== Docker executor ===
+|content=
+The '''Docker executor''' builds on any Linux host or virtual machine (for example Debian or Fedora), inside or outside Qubes OS. The host operating system does not fundamentally matter. See the [https://github.com/QubesOS/qubes-builderv2/blob/main/README.md qubes-builderv2 README] for full Docker executor setup.
 
-1. Ensure that <code>fedora-{{version-fedora-build-qubes-template}}-xfce</code>, <code>qubes-builder-dvm</code>, and <code>work-qubesos</code> are all shut down. This ensures that all changes made to the templates apply to any new AppVMs and DispVMs launched during the build process.
+'''1.''' Install dependencies on the build host.
 
-2. Start <code>work-qubesos</code> and open a terminal in it. Install and verify the authenticity of the Qubes Security Pack by following the instructions at https://www.qubes-os.org/security/pack/. This is necessary to verify the authenticity of the <code>qubes-builderv2</code> source code.
+Install the <code>qubes-builderv2</code> dependencies for your host (see the <code>dependencies-*.txt</code> files in the repository and the README). Docker must be installed and the build user must be a member of the <code>docker</code> group.
 
-3. Clone the <code>qubes-builderv2</code> repository using:
+'''2.''' Get and verify qubes-builderv2.
+
+Follow [[#Get and Verify qubes-builderv2|Get and Verify qubes-builderv2]] below, running the commands on the build host.
+
+'''3.''' Build the builder container image.
+
+From the <code>qubes-builderv2</code> directory:
+
+{{CodeSelect|code=
+tools/generate-container-image.sh docker
+}}
+
+This produces the <code>qubes-builder-fedora:latest</code> image used by the Docker executor.
+}}
+}}
+
+== Get and Verify qubes-builderv2 ==
+
+Run these commands in the environment prepared above: inside <code>work-qubesos</code> for the Qubes executor, or on the build host for the Docker executor.
+
+'''1.''' Install and verify the Qubes Security Pack by following https://www.qubes-os.org/security/pack/ . This is necessary to verify the authenticity of the <code>qubes-builderv2</code> source code.
+
+'''2.''' Clone the repository:
 
 {{CodeSelect|code=
 git clone https://github.com/QubesOS/qubes-builderv2.git
 }}
 
-4. Enter the cloned repository:
+'''3.''' Enter the cloned repository:
 
 {{CodeSelect|code=
 cd qubes-builderv2
 }}
 
-5. Verify the authenticity of the head commit's tag:
+'''4.''' Verify the authenticity of the head commit's tag:
 
 {{CodeSelect|code=
 git tag -v $(git describe)
 }}
 
-The output of this command should indicate that the tag's signature is good and should NOT display any warnings. If warnings are displayed, you may have installed the Qubes Security Pack improperly (for example, by forgetting to install the Qubes Master Signing Key or failing to mark it as trusted). If you are told that a tag does not exist, the head commit hasn't been tagged by a Qubes OS developer, and you should use:
-
-6. Back up one commit if a tag does not exist:
+The output should indicate that the tag's signature is good and should NOT display any warnings. If warnings are displayed, the Qubes Security Pack may be installed improperly (for example, the Qubes Master Signing Key was not installed or not marked as trusted). If you are told that a tag does not exist, the head commit has not been tagged by a Qubes OS developer; back up one commit:
 
 {{CodeSelect|code=
 git checkout HEAD^
 }}
 
-Then try to verify the repository's authenticity again. If the signature comes back bad, the repository is corrupted (or compromised) and should be discarded immediately.
+Then verify again. If the signature comes back bad, the repository is corrupted (or compromised) and should be discarded immediately.
 
 == Template Build ==
 
-1. Create a new file named <code>builder.yml</code> under the <code>qubes-builderv2</code> directory, and fill it with the following contents:
+'''1.''' Create a file named <code>builder.yml</code> under the <code>qubes-builderv2</code> directory. Use the contents for your chosen executor.
 
+{{Tab
+|type=controller
+|id=qubes-template-builderyml
+|content=
+{{Tab
+|active=true
+|id=qubes-template-builderyml
+|addToClass=info-box active
+|title==== Qubes executor ===
+|content=
 {{CodeSelect|code=
 include:
   - {{{config}}}
@@ -200,24 +214,105 @@ include:
 use-qubes-repo:
   version: '4.3'
 }}
+}}
+{{Tab
+|id=qubes-template-builderyml
+|addToClass=info-box
+|title==== Docker executor ===
+|content=
+{{CodeSelect|code=
+include:
+  - {{{config}}}
 
-2. To build the template{{#if:{{{template2|}}}|s|}}, run:
+use-qubes-repo:
+  version: '4.3'
+
+executor:
+  type: docker
+  options:
+    image: "qubes-builder-fedora:latest"
+}}
+}}
+}}
+
+'''2.''' Build the template{{#if:{{{template2|}}}|s|}}:
 
 {{CodeSelect|code=
 ./qubesbuilder-cli -t {{{template1}}} template fetch prep build
 {{#if:{{{template2|}}}|./qubesbuilder-cli -t {{{template2}}} template fetch prep build|}}
 }}
 
-Because <code>use-qubes-repo</code> is set, the Qubes packages come from the official repositories and the components do not need to be built first. This will download the code needed to build the template{{#if:{{{template2|}}}|s|}} and then build {{#if:{{{template2|}}}|them|it}}. If all goes well, the built template{{#if:{{{template2|}}}|s|}} will be placed in folder:
+Because <code>use-qubes-repo</code> is set, the Qubes packages come from the official repositories and the components do not need to be built first. This downloads the code needed to build the template{{#if:{{{template2|}}}|s|}} and then builds {{#if:{{{template2|}}}|them|it}}. If all goes well, the built template{{#if:{{{template2|}}}|s|}} will be placed in:
 
-<code>
-qubes-builderv2/artifacts/templates/rpm
-</code>
+<code>qubes-builderv2/artifacts/templates/rpm</code>
+
+{{Collapsible
+|smallTitle=true
+|title=Optional: build against a local derivative apt repository (advanced, testing only)
+|content=
+This optional method is for developers who want to test a template build against locally built {{project_name_short}} packages that have not yet been uploaded to any remote repository. It replaces the remote testers repository with a local, on-disk apt repository for the duration of the build. It is only for local testing; it is [[Unsupported|unsupported]] for general use.<ref>A one command convenience wrapper for this, <code>dm-qubes-template-build --local-repo</code>, exists in the <code>dist-ai</code> tooling. It is AI-assisted and [[Unsupported|unsupported]], and it pins a non-upstream <code>qubes-builderv2</code> fork. Prefer the manual method documented here.</ref>
+
+The template content directory ships an example configuration file, <code>local-repo.conf.example</code>. The build looks for a file named <code>local-repo.conf</code> in that directory and, when present, pulls the derivative packages from the apt repository it defines instead of from the remote repository.
+
+'''1.''' Copy the example to the active file name in the template content directory:
+
+{{CodeSelect|code=
+cp local-repo.conf.example local-repo.conf
+}}
+
+'''2.''' Place the local apt repository tree next to it, under a subdirectory named <code>aptrepo</code>, with one per-derivative subdirectory (for example <code>aptrepo/kicksecure</code> and, for a {{project_name_short}} build, also <code>aptrepo/whonix</code>). The build bind-mounts <code>aptrepo</code> into the template chroot at <code>/mnt-local-repo</code>, so the <code>file://</code> URIs always resolve as <code>file:///mnt-local-repo/&lt;derivative&gt;</code> inside the chroot.
+
+'''3.''' Uncomment and adjust the repository stanza in <code>local-repo.conf</code> for the derivative(s) you are testing.
+
+{{Tab
+|type=controller
+|id=qubes-template-localrepo
+|content=
+{{Tab
+|active=true
+|id=qubes-template-localrepo
+|addToClass=info-box active
+|title==== Kicksecure ===
+|content=
+{{CodeSelect|code=
+kicksecure_repository_sources="Types: deb
+URIs: file:///mnt-local-repo/kicksecure
+Suites: local
+Components: main contrib non-free
+Enabled: yes
+Trusted: yes"
+}}
+}}
+{{Tab
+|id=qubes-template-localrepo
+|addToClass=info-box
+|title==== Whonix ===
+|content=
+For a {{project_name_short}} build, uncomment only the stanza(s) for the derivative(s) you are testing locally, so the others keep pulling from the remote repository.
+
+{{CodeSelect|code=
+whonix_repository_sources="Types: deb
+URIs: file:///mnt-local-repo/whonix
+Suites: local
+Components: main contrib non-free
+Enabled: yes
+Trusted: yes"
+}}
+}}
+}}
+
+The <code>Suites: local</code> codename and the <code>main contrib non-free</code> components must match the local repository's own layout. derivative-maker's local reprepro store publishes under the fixed codename <code>local</code> (not a Debian suite such as <code>trixie</code>).
+
+{{mbox
+| image   = [[File:Ambox_warning_pn.svg.png|40px]]
+| text    = '''Warning:''' <code>Trusted: yes</code> makes apt skip signature verification for this repository only, which is why it is suitable only for a repository of freshly built, unsigned local packages. Keep it confined to local testing. Never ship or publish a template built this way.
+}}
+}}
 
 == Template Installation ==
 To install the manually built template{{#if:{{{template2|}}}|s|}}.
 
-<u>Note:</u> Substitute the real name of each RPM file (this name includes a timestamp and will thus be different for each build).
+<u>Note:</u> Substitute the real name of each RPM file (this name includes a timestamp and will thus be different for each build). For a template built with the Docker executor on a non-Qubes host, transfer the RPM to dom0 on your Qubes OS system by your preferred method, then continue from step 2.
 
 1. Copy the template RPM file{{#if:{{{template2|}}}|s|}} to dom0:
 
@@ -239,4 +334,7 @@ sudo qvm-template install --nogpgcheck ./qubes-template-{{{template1}}}...rpm
 }}
 
 3. You should now see the <code>{{{template1}}}</code>{{#if:{{{template2|}}}| and <code>{{{template2}}}</code>|}} template{{#if:{{{template2|}}}|s|}} available in the application menu, under the "Templates" section.
+
+== Footnotes ==
+<references />
 </includeonly>
