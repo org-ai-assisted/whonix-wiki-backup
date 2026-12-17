@@ -185,7 +185,14 @@ cd qubes-builderv2
 git tag -v "$(git describe --abbrev=0)"
 }}
 
-The final lines of output must show a good signature from a Qubes developer key, with no warnings. If the signature is bad or missing, the repository is corrupted or compromised and must be discarded immediately.<ref>Building the latest signed tag is the simplest choice for most users; Qubes documents verifying a signed commit directly too: "verify the PGP signature in a tag on the latest commit or on the latest commit itself". See [https://web.archive.org/web/20261205032304/https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html On Digital Signatures and Key Verification].</ref>
+The final lines of output must show a good signature from a Qubes developer key, with no warnings. If the signature is bad or missing, the repository is corrupted or compromised and must be discarded immediately.<ref>Building the latest signed tag is the simplest choice for most users; Qubes documents verifying a signed commit directly too.
+{{quotation
+|quote=verify the PGP signature in a tag on the latest commit or on the latest commit itself
+|author=Qubes OS
+|role=On Digital Signatures and Key Verification
+|source=[https://web.archive.org/web/20261205032304/https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html On Digital Signatures and Key Verification]
+|image=Qubes-logo-icon.png
+}}</ref>
 
 '''5.''' Build from the verified tag:
 
@@ -297,7 +304,14 @@ Trusted: yes"
 
 The <code>Suites: local</code> codename and the <code>main contrib non-free</code> components must match the local repository's own layout. derivative-maker's local reprepro store publishes under the fixed codename <code>local</code> (not a Debian suite such as <code>trixie</code>).
 
-<code>Trusted: yes</code> tells apt to skip OpenPGP signature verification for this one repository. This is expected and '''not a security weakness''' here.<ref>apt's signature checking exists to defend against a tampered remote mirror or a network attacker -- the two attacks apt-secure(8) names (a network "man in the middle" attack and a mirror network compromise): [https://web.archive.org/web/20261209023116/https://manpages.debian.org/trixie/apt/apt-secure.8.en.html apt-secure(8)]. Neither applies to a local, on-disk repository of freshly self-built packages: there is no untrusted transport and no remote mirror, so there is nothing for a signature to protect against, and signing a throwaway build repository would add key management with no security benefit. apt's sources.list(5): "It disables parts of apt-secure(8), and should therefore only be used in a local and trusted context (if at all) as otherwise security is breached" -- [https://web.archive.org/web/20261122183939/https://manpages.debian.org/trixie/apt/sources.list.5.en.html sources.list(5)].</ref>
+<code>Trusted: yes</code> tells apt to skip OpenPGP signature verification for this one repository. This is expected and '''not a security weakness''' here.<ref>apt's signature checking exists to defend against a tampered remote mirror or a network attacker -- the two attacks [https://web.archive.org/web/20261209023116/https://manpages.debian.org/trixie/apt/apt-secure.8.en.html apt-secure(8)] names (a network "man in the middle" attack and a mirror network compromise). Neither applies to a local, on-disk repository of freshly self-built packages: there is no untrusted transport and no remote mirror, so there is nothing for a signature to protect against, and signing a throwaway build repository would add key management with no security benefit.
+{{quotation
+|quote=It disables parts of apt-secure(8), and should therefore only be used in a local and trusted context (if at all) as otherwise security is breached.
+|author=Debian
+|role=apt sources.list(5), on Trusted: yes
+|source=[https://web.archive.org/web/20261122183939/https://manpages.debian.org/trixie/apt/sources.list.5.en.html sources.list(5)]
+|image=Debian-OpenLogo.svg
+}}</ref>
 }}
 
 == Template Installation ==
@@ -312,7 +326,14 @@ qvm-run --pass-io work-qubesos 'cat /home/user/qubes-builderv2/artifacts/templat
 {{#if:{{{template2|}}}|qvm-run --pass-io work-qubesos 'cat /home/user/qubes-builderv2/artifacts/templates/rpm/qubes-template-{{{template2}}}...rpm' > qubes-template-{{{template2}}}...rpm|}}
 }}
 
-2. Install the template{{#if:{{{template2|}}}|s|}} with the <code>--nogpgcheck</code> option.<ref>By default <code>qvm-template install</code> verifies the package against the Qubes templates signing keys; a template you built yourself carries no such repository signature, so the documented <code>--nogpgcheck</code> option ("Disable signature checks") is required. This does not weaken security: the template's authenticity rests on your having verified the source and built the RPM yourself in a trusted qube, not on a repository signature. See [https://web.archive.org/web/20261205032259/https://doc.qubes-os.org/projects/core-admin-client/en/latest/manpages/qvm-template.html qvm-template(1)].</ref>
+2. Install the template{{#if:{{{template2|}}}|s|}} with the <code>--nogpgcheck</code> option.<ref>By default <code>qvm-template install</code> verifies the package against the Qubes templates signing keys; a template you built yourself carries no such repository signature, so <code>--nogpgcheck</code> is required. This does not weaken security: the template's authenticity rests on your having verified the source and built the RPM yourself in a trusted qube, not on a repository signature.
+{{quotation
+|quote=Disable signature checks.
+|author=Qubes OS
+|role=qvm-template(1), on --nogpgcheck
+|source=[https://web.archive.org/web/20261205032259/https://doc.qubes-os.org/projects/core-admin-client/en/latest/manpages/qvm-template.html qvm-template(1)]
+|image=Qubes-logo-icon.png
+}}</ref>
 
 {{CodeSelect|code=
 sudo qvm-template install --nogpgcheck ./qubes-template-{{{template1}}}...rpm
@@ -321,7 +342,14 @@ sudo qvm-template install --nogpgcheck ./qubes-template-{{{template1}}}...rpm
 
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
-| text    = '''Warning:''' This action can execute arbitrary code as root on dom0!<ref>An RPM is not merely a file archive: it can embed maintainer-provided programs called scriptlets (<code>%pre</code>, <code>%post</code>, <code>%pretrans</code>, <code>%posttrans</code> at install time; <code>%preun</code>, <code>%postun</code> at erase) that RPM runs at fixed stages -- "RPM supports running arbitrary programs at various pre-determined stages of a package's lifetime". Installing a template into dom0 runs the RPM transaction as root, so these scriptlets execute as root in dom0. See [https://rpm.org/docs/latest/man/rpm-scriptlets.7 rpm-scriptlets(7)].</ref> Only do this if you fully trust the App Qube used to build this template!
+| text    = '''Warning:''' This action can execute arbitrary code as root on dom0!<ref>An RPM is not merely a file archive: it can embed maintainer-provided programs called scriptlets (<code>%pre</code>, <code>%post</code>, <code>%pretrans</code>, <code>%posttrans</code> at install time; <code>%preun</code>, <code>%postun</code> at erase) that RPM runs at fixed stages. Installing a template into dom0 runs the RPM transaction as root, so these scriptlets execute as root in dom0.
+{{quotation
+|quote=RPM supports running arbitrary programs at various pre-determined stages of a package's lifetime.
+|author=RPM Package Manager
+|role=rpm-scriptlets(7)
+|source=[https://rpm.org/docs/latest/man/rpm-scriptlets.7 rpm-scriptlets(7)]
+|image=RPM_Logo.svg
+}}</ref> Only do this if you fully trust the App Qube used to build this template!
 }}
 
 3. You should now see the <code>{{{template1}}}</code>{{#if:{{{template2|}}}| and <code>{{{template2}}}</code>|}} template{{#if:{{{template2|}}}|s|}} available in the application menu, under the "Templates" section.
