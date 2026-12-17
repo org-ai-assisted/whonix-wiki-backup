@@ -165,9 +165,9 @@ This produces the <code>qubes-builder-fedora:latest</code> image used by the Doc
 
 Run these commands in the environment prepared above: inside <code>work-qubesos</code> for the Qubes executor, or on the build host for the Docker executor.
 
-'''1.''' Install and verify the Qubes Security Pack by following https://www.qubes-os.org/security/pack/ . This is necessary to verify the authenticity of the <code>qubes-builderv2</code> source code.
+'''1.''' Install and verify the Qubes Security Pack by following https://www.qubes-os.org/security/pack/ . This imports and authenticates the Qubes Master Signing Key and the Qubes developers' signing keys, which is necessary to verify the authenticity of the <code>qubes-builderv2</code> source code.
 
-'''2.''' Clone the repository:
+'''2.''' Clone the repository (a default clone fetches all tags):
 
 {{CodeSelect|code=
 git clone https://github.com/QubesOS/qubes-builderv2.git
@@ -179,19 +179,19 @@ git clone https://github.com/QubesOS/qubes-builderv2.git
 cd qubes-builderv2
 }}
 
-'''4.''' Verify the authenticity of the head commit's tag:
+'''4.''' Verify the OpenPGP signature on the latest signed tag. Qubes signs the repository with annotated, signed Git tags; <code>git describe --abbrev=0</code> resolves the most recent such tag reachable from the current commit:
 
 {{CodeSelect|code=
-git tag -v $(git describe)
+git tag -v "$(git describe --abbrev=0)"
 }}
 
-The output should indicate that the tag's signature is good and should NOT display any warnings. If warnings are displayed, the Qubes Security Pack may be installed improperly (for example, the Qubes Master Signing Key was not installed or not marked as trusted). If you are told that a tag does not exist, the head commit has not been tagged by a Qubes OS developer; back up one commit:
+The final lines of output must show a good signature from a Qubes developer key, with no warnings. If the signature is bad or missing, the repository is corrupted or compromised and must be discarded immediately.<ref>This follows the Qubes method for verifying code: "verify the PGP signature in a tag on the latest commit or on the latest commit itself", and "commits after the latest trusted signed tag or commit should not be trusted". See [https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html On Digital Signatures and Key Verification] (archived [https://web.archive.org/web/20261205032304/https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html 2026-12-05]). Verifying the latest signed tag, rather than <code>$(git describe)</code> of the checked-out commit, works whether or not that commit sits ahead of the tag.</ref>
+
+'''5.''' Build from that verified tag; do not trust or build commits made after the latest signed tag:
 
 {{CodeSelect|code=
-git checkout HEAD^
+git checkout "$(git describe --abbrev=0)"
 }}
-
-Then verify again. If the signature comes back bad, the repository is corrupted (or compromised) and should be discarded immediately.
 
 == Template Build ==
 
@@ -250,7 +250,7 @@ Because <code>use-qubes-repo</code> is set, the Qubes packages come from the off
 |smallTitle=true
 |title=Optional: build against a local derivative apt repository (advanced, testing only)
 |content=
-This optional method is for developers who want to test a template build against locally built {{project_name_short}} packages that have not yet been uploaded to any remote repository. It replaces the remote testers repository with a local, on-disk apt repository for the duration of the build. It is only for local testing; it is [[Unsupported|unsupported]] for general use.<ref>A one command convenience wrapper for this, <code>dm-qubes-template-build --local-repo</code>, exists in the <code>dist-ai</code> tooling. It is AI-assisted and [[Unsupported|unsupported]], and it pins a non-upstream <code>qubes-builderv2</code> fork. Prefer the manual method documented here.</ref>
+This optional method is for developers who want to test a template build against locally built {{project_name_short}} packages that have not yet been uploaded to any remote repository. It replaces the remote testers repository with a local, on-disk apt repository for the duration of the build. It is only for local testing; it is [[Unsupported|unsupported]] for general use.<ref>A one command convenience wrapper for this, [https://github.com/org-ai-assisted/dist-ai/blob/ai/usr/bin/dm-qubes-template-build <code>dm-qubes-template-build --local-repo</code>], exists in the [https://github.com/org-ai-assisted/dist-ai <code>dist-ai</code>] tooling. It is [https://org-ai-assisted.github.io AI-assisted] and [[Unsupported|unsupported]], and it pins a non-upstream <code>qubes-builderv2</code> fork. Prefer the manual method documented here.</ref>
 
 The template content directory ships an example configuration file, <code>local-repo.conf.example</code>. The build looks for a file named <code>local-repo.conf</code> in that directory and, when present, pulls the derivative packages from the apt repository it defines instead of from the remote repository.
 
@@ -262,18 +262,29 @@ cp local-repo.conf.example local-repo.conf
 
 '''2.''' Place the local apt repository tree next to it, under a subdirectory named <code>aptrepo</code>, with one per-derivative subdirectory (for example <code>aptrepo/kicksecure</code> and, for a {{project_name_short}} build, also <code>aptrepo/whonix</code>). The build bind-mounts <code>aptrepo</code> into the template chroot at <code>/mnt-local-repo</code>, so the <code>file://</code> URIs always resolve as <code>file:///mnt-local-repo/&lt;derivative&gt;</code> inside the chroot.
 
-'''3.''' Uncomment and adjust the repository stanza in <code>local-repo.conf</code> for the derivative(s) you are testing.
+'''3.''' Uncomment and adjust the repository stanza in <code>local-repo.conf</code>.
 
-{{Tab
-|type=controller
-|id=qubes-template-localrepo
-|content=
-{{Tab
-|active=true
-|id=qubes-template-localrepo
-|addToClass=info-box active
-|title==== Kicksecure ===
-|content=
+{{#ifeq:{{project_name_short}}|Whonix|
+A {{project_name_short}} template is built on top of Kicksecure, so its build pulls both {{project_name_short}} and Kicksecure packages. Uncomment the stanza for each derivative whose locally built packages you are testing; leave the others commented so they keep pulling from the remote repository.
+
+{{CodeSelect|code=
+kicksecure_repository_sources="Types: deb
+URIs: file:///mnt-local-repo/kicksecure
+Suites: local
+Components: main contrib non-free
+Enabled: yes
+Trusted: yes"
+
+whonix_repository_sources="Types: deb
+URIs: file:///mnt-local-repo/whonix
+Suites: local
+Components: main contrib non-free
+Enabled: yes
+Trusted: yes"
+}}
+|
+Uncomment the {{project_name_short}} stanza:
+
 {{CodeSelect|code=
 kicksecure_repository_sources="Types: deb
 URIs: file:///mnt-local-repo/kicksecure
@@ -283,30 +294,10 @@ Enabled: yes
 Trusted: yes"
 }}
 }}
-{{Tab
-|id=qubes-template-localrepo
-|addToClass=info-box
-|title==== Whonix ===
-|content=
-For a {{project_name_short}} build, uncomment only the stanza(s) for the derivative(s) you are testing locally, so the others keep pulling from the remote repository.
-
-{{CodeSelect|code=
-whonix_repository_sources="Types: deb
-URIs: file:///mnt-local-repo/whonix
-Suites: local
-Components: main contrib non-free
-Enabled: yes
-Trusted: yes"
-}}
-}}
-}}
 
 The <code>Suites: local</code> codename and the <code>main contrib non-free</code> components must match the local repository's own layout. derivative-maker's local reprepro store publishes under the fixed codename <code>local</code> (not a Debian suite such as <code>trixie</code>).
 
-{{mbox
-| image   = [[File:Ambox_warning_pn.svg.png|40px]]
-| text    = '''Warning:''' <code>Trusted: yes</code> makes apt skip signature verification for this repository only, which is why it is suitable only for a repository of freshly built, unsigned local packages. Keep it confined to local testing. Never ship or publish a template built this way.
-}}
+<code>Trusted: yes</code> tells apt to skip OpenPGP signature verification for this one repository. This is expected and '''not a security weakness''' here: apt's own documentation specifies this option is for use in a local and trusted context, and apt's signature checking exists to defend against a tampered remote mirror or a network attacker -- neither of which applies to a local, on-disk repository of packages you just built yourself.<ref>apt's <code>sources.list(5)</code> documents the <code>Trusted</code> option: "The value yes tells APT always to consider this source as trusted, even if it doesn't pass authentication checks", and "It disables parts of apt-secure(8), and should therefore only be used in a local and trusted context (if at all) as otherwise security is breached" ([https://manpages.debian.org/trixie/apt/sources.list.5.en.html sources.list(5)], archived [https://web.archive.org/web/20261122183939/https://manpages.debian.org/trixie/apt/sources.list.5.en.html 2026-11-22]). <code>apt-secure(8)</code> is "designed to prevent two possible attacks" -- a network "man in the middle" attack and a mirror network compromise ([https://manpages.debian.org/trixie/apt/apt-secure.8.en.html apt-secure(8)], archived [https://web.archive.org/web/20261209023116/https://manpages.debian.org/trixie/apt/apt-secure.8.en.html 2026-12-09]). A local, on-disk repository of freshly self-built packages has neither an untrusted network transport nor a remote mirror, so there is nothing for a signature to protect against; signing a throwaway build repository would add key management with no security benefit.</ref> Still, keep it confined to local testing and never ship or publish a template built this way.
 }}
 
 == Template Installation ==
@@ -321,7 +312,7 @@ qvm-run --pass-io work-qubesos 'cat /home/user/qubes-builderv2/artifacts/templat
 {{#if:{{{template2|}}}|qvm-run --pass-io work-qubesos 'cat /home/user/qubes-builderv2/artifacts/templates/rpm/qubes-template-{{{template2}}}...rpm' > qubes-template-{{{template2}}}...rpm|}}
 }}
 
-2. Install the template{{#if:{{{template2|}}}|s|}} with:
+2. Install the template{{#if:{{{template2|}}}|s|}} with the <code>--nogpgcheck</code> option:<ref>By default <code>qvm-template install</code> verifies the package against the Qubes templates signing keys; a template you built yourself carries no such repository signature, so the documented <code>--nogpgcheck</code> option ("Disable signature checks") is required to install it. This does not weaken security: the template's authenticity rests on your having verified the source and built the RPM yourself in a trusted qube, not on a repository signature. See [https://doc.qubes-os.org/projects/core-admin-client/en/latest/manpages/qvm-template.html qvm-template(1)] (archived [https://web.archive.org/web/20261205032259/https://doc.qubes-os.org/projects/core-admin-client/en/latest/manpages/qvm-template.html 2026-12-05]).</ref>
 
 {{CodeSelect|code=
 sudo qvm-template install --nogpgcheck ./qubes-template-{{{template1}}}...rpm
@@ -330,7 +321,7 @@ sudo qvm-template install --nogpgcheck ./qubes-template-{{{template1}}}...rpm
 
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
-| text    = '''Warning:''' This action can execute arbitrary code as root on dom0! Only do this if you fully trust the App Qube used to build this template!
+| text    = '''Warning:''' This action can execute arbitrary code as root on dom0!<ref>An RPM is not merely a file archive: it can embed maintainer-provided programs called scriptlets (<code>%pre</code>, <code>%post</code>, <code>%pretrans</code>, <code>%posttrans</code> at install time; <code>%preun</code>, <code>%postun</code> at erase) that RPM runs at fixed stages -- "RPM supports running arbitrary programs at various pre-determined stages of a package's lifetime". Installing a template into dom0 runs the RPM transaction as root, so these scriptlets execute as root in dom0. See [https://rpm.org/docs/latest/man/rpm-scriptlets.7 rpm-scriptlets(7)].</ref> Only do this if you fully trust the App Qube used to build this template!
 }}
 
 3. You should now see the <code>{{{template1}}}</code>{{#if:{{{template2|}}}| and <code>{{{template2}}}</code>|}} template{{#if:{{{template2|}}}|s|}} available in the application menu, under the "Templates" section.
