@@ -12,7 +12,11 @@ Unless setting up a web server, change the port number from {{{port}}} to whatev
 
 To make the firewall rule persistent, add the rule to the {{Code2|rc.local}} file and make it executable.
 
-{{Open with root rights|filename=/rw/config/rc.local}}
+Open {{Code2|/rw/config/rc.local}} with root rights.
+
+{{CodeSelect|code=
+sudoedit /rw/config/rc.local
+}}
 
 Add the following in the {{Code2|rc.local}} file.
 
