@@ -263,7 +263,17 @@ To start <code>bitcoin-qt</code> (part of Bitcoin Core) from the command line, r
 
 {{IconSet|h1|2}} <code>Window</code> &rarr; <code>Console</code>
 
-{{IconSet|h1|3}} Compute the descriptor checksum for the address.
+{{IconSet|h1|3}} Create a watch-only wallet with private keys disabled.
+
+An <code>addr()</code> descriptor has no private key, so it can only be imported into a wallet created with private keys disabled.
+
+{{CodeSelect|code=
+createwallet "watch-only" true
+}}
+
+In the console's wallet selector, choose the <code>watch-only</code> wallet before continuing.
+
+{{IconSet|h1|4}} Compute the descriptor checksum for the address.
 
 Note: replace <code>address</code> with the actual address to be watched. Note the <code>checksum</code> value from the output.
 
@@ -271,15 +281,15 @@ Note: replace <code>address</code> with the actual address to be watched. Note t
 getdescriptorinfo "addr(address)"
 }}
 
-{{IconSet|h1|4}} Import the address as a watch-only descriptor.
+{{IconSet|h1|5}} Import the address into the watch-only wallet.
 
-Replace <code>checksum</code> with the value from the previous step.
+Replace <code>checksum</code> with the value from the previous step. <code>"timestamp": 0</code> rescans the whole blockchain so existing transactions for the address appear; this can take a while.
 
 {{CodeSelect|code=
-importdescriptors '[{"desc": "addr(address)#checksum", "timestamp": "now", "label": "watch-only"}]'
+importdescriptors '[{"desc": "addr(address)#checksum", "timestamp": 0, "label": "watch-only"}]'
 }}
 
-{{IconSet|h1|5}} Done.
+{{IconSet|h1|6}} Done.
 
 A watch-only address import has been completed.
 
