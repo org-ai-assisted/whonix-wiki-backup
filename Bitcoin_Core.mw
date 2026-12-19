@@ -99,78 +99,50 @@ Perform these steps inside {{project_name_workstation_long}} ({{q_project_name_l
 
 The installation process is [[unspecific|unspecific to {{project_name_short}}]].
 
-{{IconSet|h1|2}} Retrieve, verify and add a signing key or multiple signing keys.
+{{IconSet|h1|2}} Check version number.
 
-Note: Any alternative method could be used. This is [[unspecific|unspecific to {{project_name_short}}]]. The following method is available for convenience. <ref>
-Thanks to [https://github.com/JKAbrams JKAbrams] for [https://github.com/Kicksecure/gpg-bash-lib/pull/2 Add example showcasing how multiple signatures can be checked]!
-</ref>
+32.1 is used below. It was up to date at the time of writing. It might be a different version now. Adjust the commands below accordingly. Useful resources to read:
 
-{{CodeSelect|code=
-gpg --import /usr/share/gpg-bash-lib/misc/bitcoind-pub-keys.d/*
-}}
-
-{{IconSet|h1|3}} Check version number.
-
-24.0.1 is used below. It was up to date at the time of writing. It might be a different version now. Adjust the commands below accordingly. Useful resources to read:
-
-* https://bitcoin.stackexchange.com/questions/116386/bitcoincore-22-1-or-24-0-1
+* https://bitcoincore.org/en/download/
 * https://bitcoincore.org/en/blog/
 
-{{IconSet|h1|4}} Download the signed hash sum file.
+{{IconSet|h1|3}} Download the signed hash sum file.
 
 {{CodeSelect|code=
-scurl-download https://bitcoincore.org/bin/bitcoin-core-24.0.1/SHA256SUMS
+scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS
 }}
 
-{{IconSet|h1|5}} Download the signed hash sum signature.
+{{IconSet|h1|4}} Download the signed hash sum signature.
 
 {{CodeSelect|code=
-scurl-download https://bitcoincore.org/bin/bitcoin-core-24.0.1/SHA256SUMS.asc
+scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS.asc
 }}
 
-{{IconSet|h1|6}} Download Bitcoin.
+{{IconSet|h1|5}} Download Bitcoin.
 
 {{CodeSelect|code=
-scurl-download https://bitcoincore.org/bin/bitcoin-core-24.0.1/bitcoin-24.0.1-x86_64-linux-gnu.tar.gz
+scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1-x86_64-linux-gnu.tar.gz
 }}
 
-{{IconSet|h1|7}} Verify the hash sum digital signature.
+{{IconSet|h1|6}} Verify the download.
+
+Verify the signing keys, the signed checksum file <code>SHA256SUMS.asc</code> and the hash sum of the downloaded archive by following the official [https://bitcoincore.org/en/download/ Bitcoin Core verification instructions]. <ref>
+{{quotation
+|quote=Download verification is optional but highly recommended.
+|source=[https://web.archive.org/web/20261117145231/https://bitcoincore.org/en/download/ Bitcoin Core - Download]
+}}
+Release binaries are signed by multiple independent builders whose keys are published in the [https://github.com/bitcoin-core/guix.sigs bitcoin-core/guix.sigs] repository. Confirm the signer fingerprints against independent sources.
+</ref>
+
+{{IconSet|h1|7}} Extract the tar file.
 
 {{CodeSelect|code=
-gpg --verify SHA256SUMS.asc
+tar xvf bitcoin-32.1-x86_64-linux-gnu.tar.gz
 }}
 
-If the hash sum digital signature is correct, the output will include a statement the signature is good:
+{{IconSet|h1|8}} Done.
 
-<pre>
-Good signature
-</pre>
-
-This output might be followed by a warning as follows.
-
-{{Template:GnuPG-Warning}}
-
-{{IconSet|h1|8}} Perform a hash sum check.
-
-{{CodeSelect|code=
-sha256sum --check --ignore-missing SHA256SUMS
-}}
-
-Expected output.
-
-<pre>
-bitcoin-24.0.1-x86_64-linux-gnu.tar.gz: OK
-</pre>
-
-{{IconSet|h1|9}} Extract the tar file.
-
-{{CodeSelect|code=
-tar xvf bitcoin-24.0.1-x86_64-linux-gnu.tar.gz
-}}
-
-{{IconSet|h1|10}} Done.
-
-Download, digital signature verification and extraction of Bitcoin Core is complete.
+Download, verification and extraction of Bitcoin Core is complete.
 }}
 
 == Enable Stream Isolation ==
