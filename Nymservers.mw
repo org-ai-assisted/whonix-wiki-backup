@@ -496,7 +496,7 @@ Although the reference is dated, active Zax-type nym servers in 2019 include: <r
 {{project_name_short}} LXQt:
 
 {{CodeSelect|code=
-sudo echo 'export EDITOR=featherpad' >> ~/.bashrc
+echo 'export EDITOR="featherpad --standalone"' >> ~/.bashrc
 }}
 
 Logout and then log back in again for changes to take effect.
