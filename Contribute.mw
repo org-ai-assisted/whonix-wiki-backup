@@ -100,9 +100,7 @@ If you are willing to help or to maintain any [[Official Online Profiles|{{proje
 ===== Documentation =====
 Want to improve {{project_name_short}} wiki, this or any wiki page? Help is welcome and volunteer contributions are happily <u>considered</u>!
 
-Short summary: Anyone can edit the {{project_name_short}} wiki.
-
-Edits are possible with or without an account at the time of writing.
+Short summary: the {{project_name_short}} wiki is maintained as MediaWiki source files (one <code><PageName>.mw</code> file per page) in a git repository. To contribute, edit the page's source file and submit the change via git.
 
 '''1.''' Any major modification should be discussed in {{project_name_short}} forums beforehand. Smaller changes (such as fixing links, typos, grammar, and small enhancements) do not require prior discussion. It is recommended to start with small changes first before taking on major rewrites.
 
@@ -110,23 +108,21 @@ Edits are possible with or without an account at the time of writing.
 
 {{editpolicy}}
 
-'''3.''' There are <code>&#91;&#91;Edit&#93;&#93;</code> buttons next to every wiki chapter.
+'''3.''' Open the source of the page to edit.
 
-'''4.''' Press the <code>&#91;&#91;Edit&#93;&#93;</code> button.
+Every wiki page has an <code>Edit</code> link and a <code>History</code> link. The <code>Edit</code> link opens that page's MediaWiki source file in the wiki's git repository; the <code>History</code> link shows its git history. The source is hosted on GitHub and mirrored to GitLab.
 
-'''5.''' Expand/improve the text or fix links, typos, or grammar.
+'''4.''' Edit the page source in MediaWiki markup.
 
-'''6.''' Optional: Press the <code>Show preview</code> button.
+Expand or improve the text, or fix links, typos, or grammar.
 
-'''7.''' Optional: Press the <code>Show changes</code> button.
+'''5.''' Submit the change via git.
 
-'''8.''' Further modify the text if required.
+Opening a pull request against the wiki's git repository is the simplest method. GitHub is not required: the source is also mirrored to GitLab, and a change may be submitted from any git branch on any git hosting, or as a patch, as long as the maintainers can fetch it.
 
-'''9.''' Save changes.
+'''6.''' Wait for review.
 
-'''10.''' Done. The wiki edit is complete.
-
-'''11.''' Wait for moderation to confirm the edit. Should there be any issues, post in {{project_name_short}} forums.
+A maintainer reviews the change and merges it. The edit appears on the live wiki the next time the site is rebuilt and deployed. Should there be any issues, post in {{project_name_short}} forums.
 
 {{Anchor|Wikipedia}}
 
