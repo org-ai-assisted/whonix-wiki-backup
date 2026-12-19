@@ -63,7 +63,7 @@ If you are using a keyboard layout other than <code>qwerty</code> (US), consider
 | text    = [[Qubes|{{q_project_name_short}}]] users can skip this section.
 }}
 
-* <code>Start menu</code> &rarr; <code>Accessories</code> &rarr; <code>Mousepad</code>; or
+* <code>Start menu</code> &rarr; <code>Accessories</code> &rarr; <code>FeatherPad</code>; or
 * {{Open File
 |filename=~/testfile
 }}

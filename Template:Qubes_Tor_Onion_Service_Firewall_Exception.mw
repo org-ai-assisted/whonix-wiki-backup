@@ -15,7 +15,7 @@ To make the firewall rule persistent, add the rule to the {{Code2|rc.local}} fil
 Open {{Code2|/rw/config/rc.local}}.
 
 {{CodeSelect|code=
-lxsudo mousepad /rw/config/rc.local
+lxsudo featherpad /rw/config/rc.local
 }}
 
 Add the following in the {{Code2|rc.local}} file.

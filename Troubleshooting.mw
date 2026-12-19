@@ -604,10 +604,10 @@ For convenient reading of the log (until the command is issued), the log can be 
 sudo journalctl -b > ~/systemd-log
 }}
 
-Use any available editor to read the log file, such as <code>mousepad</code>.
+Use any available editor to read the log file, such as <code>featherpad</code>.
 
 {{CodeSelect|code=
-mousepad ~/systemd-log
+featherpad ~/systemd-log
 }}
 
 == Watch Systemd Journal Log of Current Boot ==
@@ -630,10 +630,10 @@ For convenient reading of the log (until the command is issued), the log can be 
 sudo journalctl -b -1 > ~/systemd-log-previous
 }}
 
-Use any available editor to read the log file, such as <code>mousepad</code>.
+Use any available editor to read the log file, such as <code>featherpad</code>.
 
 {{CodeSelect|code=
-mousepad ~/systemd-log-previous
+featherpad ~/systemd-log-previous
 }}
 
 == View List of Systemd Journal Logs ==

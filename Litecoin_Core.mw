@@ -125,7 +125,7 @@ mkdir -p ~/.local/share/applications
 '''2.''' Open file <code>~/.local/share/applications/litecoin.desktop</code> in an editor as a regular, non-root user.
 
 {{CodeSelect|code=
-mousepad ~/.local/share/applications/litecoin.desktop
+featherpad ~/.local/share/applications/litecoin.desktop
 }}
 
 '''3.''' Paste the following contents.

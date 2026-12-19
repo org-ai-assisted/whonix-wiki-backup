@@ -98,7 +98,7 @@ apt-get source dante-server
 '''D)''' Open the dante accesscheck.c source file.
 
 {{CodeSelect|code=
-mousepad ~/dante-1.4.2+dfsg/sockd/accesscheck.c
+featherpad ~/dante-1.4.2+dfsg/sockd/accesscheck.c
 }}
 
 Paste the contents. Here we rewrite the authentication method to always return true.
