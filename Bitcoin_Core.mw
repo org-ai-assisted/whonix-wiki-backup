@@ -106,6 +106,8 @@ Version <code>32.1</code> is used below. It was up to date at the time of writin
 * https://bitcoincore.org/en/download/
 * https://bitcoincore.org/en/blog/
 
+When upgrading an existing installation, first remove any files from a previous download and the old <code>~/bitcoin-*/</code> directory, so the download, verification, and start menu entry act on the new version only.
+
 {{IconSet|h1|3}} Download the signed hash sum file.
 
 {{CodeSelect|code=
@@ -126,7 +128,7 @@ scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1-x86_64
 
 {{IconSet|h1|6}} Verify the download.
 
-Verify the signing keys, the signed checksum file <code>SHA256SUMS.asc</code> and the hash sum of the downloaded archive by following the official [https://bitcoincore.org/en/download/ Bitcoin Core verification instructions]. <ref>
+Verify the download by following the official [https://bitcoincore.org/en/download/ Bitcoin Core verification instructions]: import the signing keys, verify the signature file <code>SHA256SUMS.asc</code> against the checksum file <code>SHA256SUMS</code>, then confirm the downloaded archive's hash is listed in <code>SHA256SUMS</code>. <ref>
 {{quotation
 |quote=Download verification is optional but highly recommended.
 |source=[https://web.archive.org/web/20261117145231/https://bitcoincore.org/en/download/ Bitcoin Core - Download]
