@@ -38,7 +38,7 @@ Users with 4 GB of RAM or less can temporarily assign 512 MB of RAM to {{project
 {{Tab
 |active=true
 |title= == GUI ==
-|image=[[File:Clipart-gui.svg|alt=]]
+|image=[[File:Clipart-gui.svg|37px|alt=]]
 |content=
 [[File:Gui-preview.jpg|{{project_name_short}} LXQt in VirtualBox|thumb|240px|alt=Oracle VirtualBox window titled Kicksecure-LXQt running, showing a purple-to-blue LXQt desktop with Computer, Trash and user home icons.]]
 * {{project_name_short}} LXQt:

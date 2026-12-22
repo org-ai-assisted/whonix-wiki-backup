@@ -877,7 +877,7 @@ This issue is [[unspecific|unspecific to {{project_name_short}}]].
 |type=section
 |linkid=os-nonqubes
 |active=true
-|image=[[File:Kicksecure-logo-icon.svg|alt=]]
+|image=[[File:Kicksecure-logo-icon.svg|23px|alt=]]
 |title={{Headline|h=3|content=A : {{non_q_project_name_long}}}} ===
 |content=
 <div>{{project_name_workstation_short}}</div>
