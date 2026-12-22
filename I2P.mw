@@ -206,6 +206,12 @@ Enabled: yes
 Signed-By: /usr/share/keyrings/i2p-archive-keyring.gpg" {{!}} sudo tee /etc/apt/sources.list.d/i2p.sources
 }}
 
+{{mbox
+| image   = [[File:Ambox_warning_pn.svg.png|40px]]
+| text    =
+'''Warning:''' As of December 2026, the I2P APT repository at <code>deb.i2p.net</code> is signed by a key that is not contained in the <code>i2p-archive-keyring.gpg</code> keyring distributed by I2P. As a result, <code>sudo apt update</code> fails signature verification with an <code>sqv</code> error reporting a missing key, and I2P cannot be installed from this repository until the signing key is republished upstream. This is an upstream I2P key-distribution issue, not a {{project_name_short}} one. See the [https://forums.whonix.org/t/problem-adding-i2p-repository-key-in-whonix-workstation-template/22710 forum discussion].
+}}
+
 '''3.''' I2P installation.
 
 ([[Qubes|{{q_project_name_short}}]]: <code>{{project_name_workstation_template}}-clone-1</code> Template).
