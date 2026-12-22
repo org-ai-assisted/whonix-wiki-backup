@@ -186,10 +186,10 @@ Before configuring this tunnel link, it is recommended to read the following rel
 ([[Qubes|{{q_project_name_short}}]]: <code>{{project_name_workstation_template}}-clone-1</code> Template).
 
 {{apt_key_add_derivative
-|download_command=scurl-download --tlsv1.2 https://geti2p.net/_static/i2p-archive-keyring.gpg
+|download_command=scurl-download https://i2p.net/i2p-archive-keyring.gpg
 |source_filename=i2p-archive-keyring.gpg
 |target_filename=/usr/share/keyrings/i2p-archive-keyring.gpg
-|download_command_qubes_templatevm=http_proxy=http://127.0.0.1:8082 https_proxy=http://127.0.0.1:8082 scurl-download --tlsv1.2 https://geti2p.net/_static/i2p-archive-keyring.gpg
+|download_command_qubes_templatevm=http_proxy=http://127.0.0.1:8082 https_proxy=http://127.0.0.1:8082 scurl-download https://i2p.net/i2p-archive-keyring.gpg
 |gpg_fingerprint=7840 E761 0F28 B904 7535  49D7 67EC E560 5BCF 1346
 }}
 
