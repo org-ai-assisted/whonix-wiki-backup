@@ -50,6 +50,6 @@ https://forums.whonix.org/t/apt-repository-signing-keys-per-apt-sources-list-sig
 </ref>
 
 {{CodeSelect|code=
-sudo cp {{{source_filename}}} {{{target_filename}}}
+sudo install --mode=0644 {{{source_filename}}} {{{target_filename}}}
 }}
 }}
