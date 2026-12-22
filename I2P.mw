@@ -181,7 +181,7 @@ Before configuring this tunnel link, it is recommended to read the following rel
 
 {{Third_Party_Repository}}
 
-'''1.''' Add the I2P signing key.<ref>i2p.net is the I2P project's official domain. The upstream guide [https://i2p.net/en/docs/guides/installing-i2p-on-debian-and-ubuntu/ Installing I2P on Debian and Ubuntu] directs the keyring download there -- <code>curl -o i2p-archive-keyring.gpg https://i2p.net/i2p-archive-keyring.gpg</code> -- and the former domain geti2p.net issues an HTTP 301 permanent redirect of this path to i2p.net. The signing key fingerprint below is the trust anchor; verify it regardless of the download domain.</ref>
+'''1.''' Add the I2P signing key.<ref>i2p.net is the I2P project's official domain. The upstream guide [https://i2p.net/en/docs/guides/installing-i2p-on-debian-and-ubuntu/ Installing I2P on Debian and Ubuntu] directs the keyring download there -- <code>curl -o i2p-archive-keyring.gpg https://i2p.net/i2p-archive-keyring.gpg</code> -- and the former domain <code>https://geti2p.net/i2p-archive-keyring.gpg</code> issues an HTTP 301 permanent redirect to it. The signing key fingerprint below is the trust anchor; verify it regardless of the download domain.</ref>
 
 ([[Qubes|{{q_project_name_short}}]]: <code>{{project_name_workstation_template}}-clone-1</code> Template).
 
