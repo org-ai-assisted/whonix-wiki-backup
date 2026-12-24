@@ -18,7 +18,7 @@ Ensure the VM has administrative (<code>sudo</code> / [[root|<code>root</code>]]
 
 {{Tab
 |title= ==== Non-Qubes-Whonix ====
-|image=[[File:{{project_name_short}}-logo-icon.svg|23px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |content=
 
 {{IntroLike|
@@ -34,14 +34,14 @@ Requires booting into [[sysmaint]] session or {{kicksecure_wiki
 
 {{Tab
 |title= ===== Graphical {{project_name_gateway_short}} USER Session =====
-|image=[[File:{{project_name_short}}-logo-icon.svg|25px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|25px|alt=]]
 |content=
 This is not possible.
 }} <!-- close tab -->
 
 {{Tab
 |title= ===== Graphical {{project_name_gateway_short}} SYSMAINT Session =====
-|image=[[File:{{project_name_short}}-logo-icon.svg|25px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|25px|alt=]]
 |content= <u>If you are using a graphical {{project_name_gateway_short}} booted into <code>PERSISTENT Mode {{!}} SYSMAINT Session</code></u>, take the following step.
 
 <code>System Maintenance Panel</code> -> <code>Open Terminal</code> -> run <code>/usr/libexec/gateway-shortcuts/torrc</code>
@@ -49,7 +49,7 @@ This is not possible.
 
 {{Tab
 |title= ===== Graphical {{project_name_gateway_short}} Unrestricted Admin Mode =====
-|image=[[File:{{project_name_short}}-logo-icon.svg|25px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|25px|alt=]]
 |content= <u>If you are using a graphical {{project_name_gateway_short}}</u> and enabled {{kicksecure_wiki
 |wikipage=unrestricted_admin_mode
 |text=unrestricted admin mode

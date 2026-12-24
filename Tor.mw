@@ -4,10 +4,10 @@ Tor Documentation for {{project_name_long}} Users
 }}
 {{#seo:
 |description=Notes about Tor (The Onion Router) on Log Analysis, Non-Persistent Entry Guards, Blacklist Certain Onion Services from Connecting, Additional SocksPorts, UDP and more.
-|image=Iconfinder_tor_386502.svg
+|image=Iconfinder_tor_386502.svg.png
 }}
 {{tor_mininav}}
-[[File:Iconfinder_tor_386502.svg|Tor Icon|200px|thumb|alt=]]
+[[File:Iconfinder_tor_386502.svg.png|Tor Icon|200px|thumb|alt=]]
 {{intro|
 Does Whonix use Tor? Yes. Why? See [[Why_does_Whonix_use_Tor|Why does Whonix use Tor]].
 }}

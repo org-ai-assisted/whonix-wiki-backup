@@ -9,7 +9,7 @@ Platform specific. Select your platform.
 |content=
 {{Tab
 |title= = <u>{{non_q_project_name_short}}</u> =
-|image=[[File:{{project_name_short}}-logo-icon.svg|23px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |addToClass=info-box
 |content=
 <code>Start Menu</code> &rarr; <code>Applications</code> &rarr; <code>Settings</code> &rarr; <code>Restart Tor

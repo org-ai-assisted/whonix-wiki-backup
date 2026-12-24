@@ -124,7 +124,7 @@ Platform specific. Select your platform.
 {{Tab
 |title= == {{non_q_project_name_short}} ==
 |type=section
-|image=[[File:Whonix-logo-standard.svg|25px|alt=]]
+|image=[[File:Whonix-logo-standard.svg.png|25px|alt=]]
 |addToClass=info-box
 |content=
 
@@ -399,7 +399,7 @@ Platform-specific. Select your platform.
 {{Tab
 |title= == {{non_q_project_name_short}} ==
 |type=section
-|image=[[File:Whonix-logo-standard.svg|25px|alt=]]
+|image=[[File:Whonix-logo-standard.svg.png|25px|alt=]]
 |addToClass=info-box
 |content=
 [[Non-Qubes-Whonix|{{non_q_project_name_short}}]]: See: [[Connections between Gateway and Workstation|Connections between {{project_name_gateway_short}} and {{project_name_workstation_short}}]].

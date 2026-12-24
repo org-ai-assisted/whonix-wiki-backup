@@ -833,7 +833,7 @@ mbox text test
 Box with image and text test
 
 {{mbox
-| image = [[File:Kicksecure-image-seal.svg|40px|alt=Test]]
+| image = [[File:Kicksecure-image-seal.svg.png|40px|alt=Test]]
 | text = My Text here
 }}
 
@@ -1154,7 +1154,7 @@ All link tabs below (not Title 01 and Title 02) should be actual links for js us
 {{Tab
 |title= === Title 02 ===
 |content=Title 02
-|image=[[File:Sdebian-logo.svg|30px|alt=]]
+|image=[[File:Sdebian-logo.svg.png|30px|alt=]]
 }}
 {{Tab
 |title= === Link Type 1 ===

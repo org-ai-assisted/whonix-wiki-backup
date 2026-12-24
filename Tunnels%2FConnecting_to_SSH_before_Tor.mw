@@ -289,7 +289,7 @@ sudo systemctl enable socks-before-tor
 |linkid=os-nonqubes
 |active=true
 |addToClass=info-box
-|image=[[File:Kicksecure-icon-logo.svg|23px|alt=]]
+|image=[[File:Kicksecure-icon-logo.svg.png|23px|alt=]]
 |title= {{Headline|h=2|content={{non_q_project_name_short}}}}
 |content=
 

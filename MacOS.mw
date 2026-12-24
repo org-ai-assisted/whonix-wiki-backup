@@ -220,10 +220,10 @@ The process of building and important {{project_name_short}} UTM has been comple
 
 {{Tab
 |title= = non-Apple Hardware Hackintosh =
-|image=[[File:Hackintosh-logo.svg|20px|alt=]]
+|image=[[File:Hackintosh-logo.svg.png|20px|alt=]]
 |content=
 {{anchor|{{project_name_short}} on non-Apple Hardware Hackintosh}}
-[[File:Hackintosh-logo.svg|thumb|100px|alt=]]
+[[File:Hackintosh-logo.svg.png|thumb|100px|alt=]]
 {{Community_Support|scope=chapter}}
 
 Virtualization on <code>osx86</code> aka "Hackintosh" machines with unmodified "vanilla" kernels works well, but some additional BIOS/UEFI settings need to be confirmed to ensure system stability. As of November 2018 [https://en.wikipedia.org/wiki/VT-d Intel VT-d] is not recommended, although some systems may function if it is enabled. Later BIOS revisions from American Megatrends Inc. (AMI) seem to have improved support compared to earlier releases.

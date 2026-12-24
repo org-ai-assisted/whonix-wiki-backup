@@ -44,11 +44,11 @@ These graphical components are images or image components that can be used, comb
 * Note: Most files are in <code>svg</code> format. Often <code>png</code> format is available too by simply replacing <code>svg</code> with <code>png</code> in the browser URL bar. However, using <code>svg</code> should be preferred.
 
 <gallery widths=200px heights=200px>
-Whonix-logo-standard.svg|Whonix profile image
-Whonix-logo-rectangle.svg|Whonix profile image rectangular
-Whonix-logo-icon.svg|Whonix icon logo
-Whonix-logo-standard-bimi.svg|Whonix BIMI Icon logo
-Whonix-logo-text.svg|Whonix text logo
+Whonix-logo-standard.svg.png|Whonix profile image
+Whonix-logo-rectangle.svg.png|Whonix profile image rectangular
+Whonix-logo-icon.svg.png|Whonix icon logo
+Whonix-logo-standard-bimi.svg.png|Whonix BIMI Icon logo
+Whonix-logo-text.svg.png|Whonix text logo
 Whonix-image-basic-background.jpg|Basic Background
 </gallery>
 
@@ -181,8 +181,8 @@ File:135.png|aos logo|alt=aos logo
 File:Whonix_logo_old_old.png|older {{project_name_short}} Logo|alt=older {{project_name_short}} Logo
 File:Whonix_old_logo.png|old logo|alt=old {{project_name_short}} Logo
 File:whonixlock_old.png|2014 older logo|alt=2014 {{project_name_short}} older logo
-File:Whonix_Profile_Light.svg|2016 logo|alt=2016 {{project_name_short}} Logo
-File:Whonix_Profile_Dark.svg|2016 logo alternative black background|alt=2016 {{project_name_short}} Logo alternative black background
+File:Whonix_Profile_Light.svg.png|2016 logo|alt=2016 {{project_name_short}} Logo
+File:Whonix_Profile_Dark.svg.png|2016 logo alternative black background|alt=2016 {{project_name_short}} Logo alternative black background
 </gallery>
 
 == Banner ==

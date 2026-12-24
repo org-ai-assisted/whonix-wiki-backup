@@ -64,7 +64,7 @@ Read more to help choose the best version for you.
 | '''{{freedom}}'''
 |-
 
-| [[File:Hackintosh-logo.svg|30px|link=VirtualBox|alt=]]
+| [[File:Hackintosh-logo.svg.png|30px|link=VirtualBox|alt=]]
 | Non-Apple Hardware Hackintosh
 | Newcomer
 | [[macOS]] ([[MacOS#non-Apple_Hardware_Hackintosh|Download for non-Apple hardware Hackintosh]])
@@ -100,16 +100,16 @@ Read more to help choose the best version for you.
 | '''{{freedom}}'''
 |-
 
-| [[File:Arm64-logo.svg|30px|link=ARM64|alt=]]
+| [[File:Arm64-logo.svg.png|30px|link=ARM64|alt=]]
 | [[ARM64|ARM64 (Architecture)]]
 | Advanced
 | [[ARM64|install {{project_name_short}} on ARM64]]
-| [[File:Arm64-logo.svg|30px|link=ARM64|alt=]]
+| [[File:Arm64-logo.svg.png|30px|link=ARM64|alt=]]
 | Experimental
 | '''{{freedom}}'''
 |-
 
-| [[File:raspberry-pi-logo.svg|30px|link=Raspberry_Pi|alt=]]
+| [[File:raspberry-pi-logo.svg.png|30px|link=Raspberry_Pi|alt=]]
 | [[Raspberry_Pi|Raspberry Pi (Hardware)]]
 | Advanced
 | [[Raspberry_Pi|install {{project_name_short}} on Raspberry Pi]]
@@ -118,7 +118,7 @@ Read more to help choose the best version for you.
 | '''{{freedom}}'''
 |-
 
-| [[File:Ppc64-logo.svg|30px|link=PPC64|alt=]]
+| [[File:Ppc64-logo.svg.png|30px|link=PPC64|alt=]]
 | [[PPC64|ppc64el (Architecture)]]
 | Advanced
 | [[PPC64|install {{project_name_short}} on ppc64el]]
@@ -127,7 +127,7 @@ Read more to help choose the best version for you.
 | '''{{freedom}}'''
 |-
 
-| [[File:Riscv64-logo.svg|30px|link=RISCV64|alt=]]
+| [[File:Riscv64-logo.svg.png|30px|link=RISCV64|alt=]]
 | [[RISCV64|RISCV64 (Architecture)]]
 | Advanced
 | [[RISCV64|install {{project_name_short}} on RISCV64]]

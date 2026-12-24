@@ -987,7 +987,7 @@ Select your platform.
 |type=section
 |linkid=non-qubes
 |addToClass=info-box
-|image=[[File:Whonix-logo-icon.svg|25px|alt=]]
+|image=[[File:Whonix-logo-icon.svg.png|25px|alt=]]
 |title= {{Headline|h=5|content=Non-Qubes-Whonix}}
 |content=
 <u>If you are using a [[Non-Qubes-Whonix]] system</u>, complete the following steps <u>inside {{project_name_workstation_short}}</u>.

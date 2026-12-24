@@ -34,7 +34,7 @@ Select your platform.
 |type=section
 |linkid=hosts-nonqubes
 |addToClass=info-box
-|image=[[File:{{project_name_short}}-logo-icon.svg|25px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|25px|alt=]]
 |title= == {{non_q_project_name_short}} VMs ==
 |content=
 * <u>What to change:</u> {{non_q_project_name_short}} {{VMs}} can be onionized by editing both the Debian <ref name=Debian_onions /> and {{project_name_short}} repository configuration files so they point to the corresponding onion mirrors.
@@ -422,7 +422,7 @@ Also edit {{project_name_short}} <code>sources.list</code> if you are using [[Pa
 |type=section
 |linkid=hosts-kicksecure
 |addToClass=info-box
-|image=[[File:Kicksecure-icon-logo.svg|25px|alt=]]
+|image=[[File:Kicksecure-icon-logo.svg.png|25px|alt=]]
 |title= == Kicksecure Hosts ==
 |content=
 If your host operating system is Kicksecure, follow the Kicksecure documentation (separate project / separate wiki):

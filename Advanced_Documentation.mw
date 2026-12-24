@@ -146,7 +146,7 @@ For advanced users seeking detailed information on topics ranging from file tran
 |http://eweiibe6tdjsdprb4px6rqrzzcsi22m4koia44kc5pcjr7nec2rlxyad.onion/tpo/applications/tor-browser/-/issues
 }}
 * Protect against Identity Correlation via Circuit Sharing: see [[Stream Isolation|Stream Isolation]]
-* [[File:Iconfinder_tor_386502.svg|20px|link=Tor|alt=]] [[Tor|Tor]]
+* [[File:Iconfinder_tor_386502.svg.png|20px|link=Tor|alt=]] [[Tor|Tor]]
 ** [[Tor#Blacklist_Outgoing_Connections_to_Select_Domains|Blacklist Outgoing Connections to Select Domains]]
 ** [[Tor_Entry_Guards#Configure_Non-Persistent_Entry_Guards|Non-Persistent Entry Guards]]
 ** [[Speculative_Tor_Attacks|Speculative Tor Attacks]]

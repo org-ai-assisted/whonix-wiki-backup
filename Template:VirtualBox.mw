@@ -64,7 +64,7 @@ Please follow these steps to install {{project_name_short}} {{{flavor_case_sensi
 
 
 
-<!--[[File:Logo-windows-500x500.png|15px|link=]] <u>Windows (optional)</u>: Simple, fast &rarr; {{project_name_short}} [[File:{{project_name_short}}-logo-text.svg|25px|link=]] [[Windows_Quick_Start|Windows Installer]]-->
+<!--[[File:Logo-windows-500x500.png|15px|link=]] <u>Windows (optional)</u>: Simple, fast &rarr; {{project_name_short}} [[File:{{project_name_short}}-logo-text.svg.png|25px|link=]] [[Windows_Quick_Start|Windows Installer]]-->
 }}
 {{Box|text=
 == {{IconSet|h1|2}} Install VirtualBox ==

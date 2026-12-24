@@ -202,7 +202,7 @@ A number of things influence clock accuracy inside {{project_name_short}} VMs.
 {{Tab|
 |active=true
 |title= == {{non_q_project_name_short}} ==
-|image=[[File:Whonix-logo-standard.svg|25px|alt=]]
+|image=[[File:Whonix-logo-standard.svg.png|25px|alt=]]
 |content=
 <u>Recommendation:</u> It is strongly discouraged to use the pause / suspend / save / hibernate features. <ref>
 VirtualBox does not provide notifications to VMs upon resume.
@@ -241,7 +241,7 @@ Select your platform.
 {{Tab|
 |active=true
 |title= == {{non_q_project_name_short}} ==
-|image=[[File:Whonix-logo-standard.svg|25px|alt=]]
+|image=[[File:Whonix-logo-standard.svg.png|25px|alt=]]
 |content=
 * <u>{{project_name_gateway_short}}</u>: It is strongly discouraged to pause / suspend / save / hibernate the {{project_name_gateway_short}}, because it is difficult to restore the clock after resume. <ref name=gateway_pause>
 This is because the clock will be incorrect after system resume. A correct clock is important for anonymity (see [[Dev/TimeSync]] to learn more).
