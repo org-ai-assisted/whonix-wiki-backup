@@ -34,6 +34,16 @@ Tor Project research wanted blog post on <code> single-gw multiple-ws vs multipl
 * https://lists.torproject.org/pipermail/tor-dev/2016-December/011720.html
 * [[Dev/Multiple Workstations]]
 
+= Security Vulnerability Bug Reports =
+{{IntroLike|
+Security issue reports filed at other projects.
+}}
+
+{{kicksecure_wiki
+|wikipage=Dev/research#Security_Vulnerability_Bug_Reports
+|text=Security Vulnerability Bug Reports on the Kicksecure wiki
+}}
+
 = See Also =
 If you found that interesting, you might also like the following pages.
 
