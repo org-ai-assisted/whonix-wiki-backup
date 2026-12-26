@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Manually Creating Whonix
+}}
 {{#seo:
 |description=Manually creating {{project_name_long}} without using {{project_name_long}} build script or downloads.
 }}

@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Advanced Deanonymization Attacks
+}}
 {{#seo:
 |description=Overview of Advanced Deanonymization Attacks and their development status in {{project_name_long}}.
 |image=Advanced_deanonymization1231.jpg

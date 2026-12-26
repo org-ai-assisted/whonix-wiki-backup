@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Manually Create Whonix VM Settings
+}}
 {{#seo:
 |description=Only got a backup of .vdi virtual machine hard disk files? Want to restore them? That's what this page is for.
 }}

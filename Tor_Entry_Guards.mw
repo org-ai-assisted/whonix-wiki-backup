@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Tor Entry Guards
+}}
 {{#seo:
 |description=Tor Entry Guards, Alternate Configurations, Fingerprinting Risks
 |image=Entry_guard111.jpg

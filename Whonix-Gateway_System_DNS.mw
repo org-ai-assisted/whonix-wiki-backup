@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Whonix-Gateway System DNS
+}}
 {{#seo:
 |description=Information about {{project_name_gateway_long}} System DNS, /etc/resolv.conf, and nslookup. Getting System DNS working on {{project_name_gateway_long}}.
 }}

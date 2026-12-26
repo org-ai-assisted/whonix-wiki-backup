@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Whonix-Gateway Security Hardening
+}}
 {{#seo:
 |description=Optional {{project_name_gateway_long}} Security Hardening for advanced users.
 |image=Gatewayhardening.jpg

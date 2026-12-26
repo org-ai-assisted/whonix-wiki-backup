@@ -1,4 +1,7 @@
 {{Header}} __NOINDEX__
+{{Title|title=
+Dev/Download Statistics
+}}
 {{#seo:
 |description=Development Notes about {{project_name_long}} Download Statistics
 }}

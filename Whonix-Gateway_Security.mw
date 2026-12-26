@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Whonix-Gateway Security
+}}
 {{#seo:
 |description=This page is targeted at users who wish to improve the security of their {{project_name_gateway_short}} to become even more secure.
 |image=whonixgatewaysecur23234234.jpg

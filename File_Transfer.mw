@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+File Transfer
+}}
 {{#seo:
 |description=Copying files into and out of {{project_name_long}} Virtual Machines.
 }}

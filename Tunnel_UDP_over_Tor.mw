@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Tunnel UDP over Tor
+}}
 {{#seo:
 |description=Workaround for Tunneling UDP over Tor. Connection Scheme: User &rarr; Tor &rarr; Destination
 |image=Book-2869640.jpg

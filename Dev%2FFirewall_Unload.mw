@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Dev/Firewall Unload
+}}
 {{#seo:
 |description=How to unload / remove each and every iptables, ip6tables, nftables rule.
 }}

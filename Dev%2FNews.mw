@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Dev/News
+}}
 {{#seo:
 |description=Development Notes about {{project_name_long}} News and the {{project_name_long}} News File Format
 }}

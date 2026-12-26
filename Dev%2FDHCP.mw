@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Dev/DHCP
+}}
 {{#seo:
 |description=Design Documentation {{project_name_long}} DHCP Server
 }}

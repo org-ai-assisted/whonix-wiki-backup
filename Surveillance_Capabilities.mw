@@ -24,6 +24,9 @@ The complete text of the GNU General Public License can also be found online on 
 The {{project_name_short}} Surveillance Capabilities wiki page is forked from the Libert&eacute; Linux Motivation and Philosophy page, from this exact source: https://dee.su/liberte-motivation
 -->
 {{Header}}
+{{Title|title=
+Surveillance Capabilities
+}}
 {{#seo:
 |description=Surveillance Capabilities, Technological Capabilities of Adversaries for Surveillance.
 }}

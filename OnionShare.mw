@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+OnionShare
+}}
 {{#seo:
 |description=Using OnionShare in {{project_name_long}}.
 |image=OnionShare_logo.png

@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+BitMessage
+}}
 {{#seo:
 |description=BitMessage email alternative. Asynchronous, decentralized, encrypted communication.
 |image=Bitmessage.png

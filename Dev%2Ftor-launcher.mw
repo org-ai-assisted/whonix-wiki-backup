@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Dev/tor-launcher
+}}
 {{#seo:
 |description=Development Notes about setup-dist and tor-launcher addon
 }}

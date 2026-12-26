@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Known Issues
+}}
 {{#seo:
 |description=Known Issues in {{project_name_long}}
 }}

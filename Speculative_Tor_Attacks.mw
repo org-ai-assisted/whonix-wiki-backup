@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Speculative Tor Attacks
+}}
 {{#seo:
 |description=Speculative Attacks against Tor
 |image=Speculativetor.jpg

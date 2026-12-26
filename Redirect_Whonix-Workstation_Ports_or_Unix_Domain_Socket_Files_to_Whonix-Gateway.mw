@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Redirect Whonix-Workstation Ports or Unix Domain Socket Files to Whonix-Gateway
+}}
 {{#seo:
 |description=Redirect ports or unix domain socket files from {{project_name_gateway_long}} localhost to {{project_name_workstation_long}}.
 |image=Redirect12123.png

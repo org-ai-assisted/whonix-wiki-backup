@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Other Gateways
+}}
 {{#seo:
 |description=Using {{project_name_workstation_long}} with a Gateway Other Than {{project_name_gateway_long}}.
 }}

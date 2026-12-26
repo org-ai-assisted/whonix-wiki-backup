@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Dev/Torified Wi-Fi Hotspot
+}}
 {{#seo:
 |description=Development considerations on using {{project_name_long}} to provide a Torified Wi-Fi Hotspot or Torified VPN server.
 }}

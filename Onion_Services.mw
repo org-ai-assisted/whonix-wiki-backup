@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Onion Services
+}}
 {{#seo:
 |description=Anonymously host any server with {{project_name_long}} and Tor onion services
 }}

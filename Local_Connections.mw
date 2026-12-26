@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Local Connections
+}}
 {{#seo:
 |description=Connect to Localhost from inside {{project_name_workstation_long}}. This might be useful for the use case of Hosting Location Hidden Services and Onion Services.
 |image=Local_connections123123.jpg

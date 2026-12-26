@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+History
+}}
 {{#seo:
 |description=The journey of {{project_name_long}} from TorBOX to aos to {{project_name_long}}.
 }}

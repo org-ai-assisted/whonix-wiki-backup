@@ -2,6 +2,9 @@
 |description=Firefox Add-On Development
 }}
 {{Header}}
+{{Title|title=
+Dev/Firefox Add-On
+}}
 {{forkme}}
 = "Live" Source Code Editing =
 Install Tor Browser as usual.

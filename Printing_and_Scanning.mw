@@ -30,6 +30,9 @@ The complete text of the GNU General Public License can also be found online on 
 The {{project_name_short}} Printing and Scanning wiki page is forked from the Tails Office suite, Audio, Printing and scanning page.
 -->
 {{Header}}
+{{Title|title=
+Printing and Scanning
+}}
 {{#seo:
 |description=Effective measures to mitigate the inherent risks associated with using printers and scanners.
 |image=Printingandscaning.jpg
