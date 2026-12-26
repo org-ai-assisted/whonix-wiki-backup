@@ -1,4 +1,7 @@
 {{Header}}
+{{Title|title=
+Latency-Obfuscator
+}}
 {{intro|
 '''This page is Obsolete since not needed. See [[Advanced_Deanonymization_Attacks]] for explanation.'''
 }}
@@ -61,3 +64,5 @@ sudo tc -s qdisc ls dev eth0
 {{CodeSelect|code=
 sudo tc qdisc delete dev eth0 root
 }}
+
+{{Footer}}
