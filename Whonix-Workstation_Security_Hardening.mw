@@ -24,10 +24,17 @@ Learn more about [https://wiki.apparmor.net AppArmor], which helps to protect ag
 [https://en.wikipedia.org/wiki/Transmission_Control_Protocol#Selective_acknowledgments TCP Selective Acknowledgement (SACK)] is a commonly exploited option in the TCP protocol and not needed for many people. <ref>For example, it has been used for [https://en.wikipedia.org/wiki/SACK_Panic#SACK_Panic remote denial of service attacks] and can even lead to a Linux kernel panic.</ref>  For this reason, it is recommended to disable it unless required.
 
 {{Open with root rights|filename=
-/etc/sysctl.d/30_security-misc.conf
+/etc/sysctl.d/999_user.conf
 }}
 
-Uncomment all lines starting with <code>net.ipv4</code>.
+Paste the following.
+
+{{CodeSelect|code=
+net.ipv4.tcp_sack=0
+net.ipv4.tcp_dsack=0
+}}
+
+Save and reboot.
 
 This procedure can also be repeated on the {{project_name_gateway_short}}.
 
