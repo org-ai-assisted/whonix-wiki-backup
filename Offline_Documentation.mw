@@ -16,27 +16,30 @@ Reading documentation without an internet connection.
 }}
 
 {{CodeSelect|code=
-mkdir ~/Downloads/
+mkdir --parents ~/Downloads/
 }}
 
 {{CodeSelect|code=
 cd ~/Downloads/
 }}
 
-Use <code>git</code> to download the {{project_name_short}} wiki documentation.
+Use <code>git</code> to download the {{project_name_short}} wiki as static HTML.
 
 {{CodeSelect|code=
-git clone --depth=1 https://gitlab.com/{{project_name_short_lowercase}}/{{project_name_short_lowercase}}-wiki-html.git
+git clone --depth=1 https://github.com/{{project_name_short}}/{{project_name_short_lowercase}}-wiki-static.git
 }}
 
 = Usage =
+'''Links between pages do not work when the files are opened from disk.''' The links omit the <code>.html</code> file name extension, which only the web server adds. Each page has to be opened as its own <code>.html</code> file from the folder <code>~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/</code>.
+
+For example, to open the documentation index:
+
 {{CodeSelect|code=
-x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-html/Documentation.html
+x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/Documentation.html
 }}
 
 = Advantages =
-* Very fast to browse once installed.
-* Higher privacy.
+* Improved privacy. Pages are read from disk instead of being requested from the website.
 
 = Warnings =
 {{mbox
@@ -54,69 +57,19 @@ Offline documentation will likely be older than online documentation. For time c
 }}
 
 = Limitations =
-* Some links might be broken.
-* [https://forums.whonix.org/t/offline-documentation-discussion/413/90 Large image view is broken.]
-* Simple code boxes. One has to manually select the contents of a code box for copy and paste.
-* Boxes for "click on Expand on the right" are already expanded by default.
-* Layout, tables look a bit different.
-* Other imperfections.
+* Links between pages do not work. See [[#Usage|Usage]].
+* The download can be older than the website.
+* On Windows, the download is likely to be incomplete, because many file names contain a colon (<code>:</code>).
 
 = Forum Discussion =
 https://forums.whonix.org/t/offline-documentation-discussion/413/89
 
-= Wiki Database Dump =
-Using wiki database dumps requires skills in installing and running MediaWiki. This is [[unspecific|unspecific]] to {{project_name_short}} and is [[unsupported]].
+= Wiki Source =
+For archives and developers only.
 
-'''A)''' [https://gitlab.com/{{project_name_short_lowercase}}/wiki-backup-dump-content-current {{project_name_short}} wiki as <code>mediawiki XML</code> database dump <u>not</u> including full history <code>dumpContent.xml</code> but including all wiki images]
-* Using <code>git</code> on GitLab.
-* Ugly binary file.
-* Restoration is possible in a new MediaWiki installation.
-* <code>rsync://{{project_clearnet}}/{{project_name_short_lowercase}}/developer-meta-files/wiki-backup-dump-content-current</code>
+The wiki markup source files from which the static HTML is generated:
 
-'''B)''' [https://download.{{project_clearnet}}/developer-meta-files/wiki-backup-dump-content-full/dumpContent.xml {{project_name_short}} wiki as <code>mediawiki XML</code> database dump including full history but <code>not</code> including wiki images <code>dumpContent.xml</code>]
-
-* [https://download.{{project_clearnet}}/developer-meta-files/wiki-backup-dump-content-full/dumpContent.xml.sha512sum <code>dumpContent.xml.sha512sum</code>]
-* Not using <code>git</code> because file size is too big.
-* Ugly binary file.
-* Restoration is possible in a new MediaWiki installation.
-* <code>rsync://{{project_clearnet}}/{{project_name_short_lowercase}}/developer-meta-files/wiki-backup-dump-content-full</code>
-
-'''Hints:'''
-
-* Best to combine the two downloads above (full history '''A''' + all wiki images '''B''').
-* Possible to [[Hosting a Mirror#rsync_from_{{project_clearnet}}|rsync from {{project_clearnet}}]].
-
-Recommended steps to restore in a new MediaWiki installation:
-
-'''1)''' Restore full wiki history.
-
-{{CodeSelect|code=
-sudo -u www-data php /var/www/w/maintenance/importDump.php --uploads --dry-run /path/to/wiki-backup-dump-content-full/dumpContent.xml
-}}
-
-* Path to MediaWiki maintenance script <code>importDump.php</code> will likely be different.
-* Drop: <code>--dry-run</code>.
-* Probably also drop (likely broken) <code>--uploads</code> (not important).
-
-'''2)''' Restore all wiki images.
-
-{{CodeSelect|code=
-sudo -u www-data php /var/www/w/maintenance/importImages.php /path/to/wiki/wiki-backup-dump-content-current/mediafiles
-}}
-
-* Path to MediaWiki maintenance script <code>importImages.php</code> will likely be different.
-* Check permissions. Folder to import from must be readable by user www-data. To test, run: <code>sudo -u www-data cp -r /path/to/wiki/wiki-backup-dump-content-current/mediafiles /tmp/delete</code> or so.
-
-= Alternative Wiki Backup Formats =
-These alternative wiki backup formats are intended for archives and developers only.
-
-* '''C)''' [https://gitlab.com/{{Project_name_short_lowercase}}/{{project_name_short_lowercase}}-wiki-backup {{project_name_short}} wiki as <code>mediawiki markdown</code>]
-** More readable database format (markdown instead of XML ("binary") database dump).
-** No automated path to restoration in MediaWiki. This would probably have to be automated using [https://github.com/Kicksecure/mediawiki-shell mediawiki-shell] or similar.
-** <code>rsync://{{project_clearnet}}/{{project_name_short_lowercase}}/developer-meta-files/{{project_name_short_lowercase}}-wiki-backup</code>
-
-* '''D)''' [https://gitlab.com/{{Project_name_short_lowercase}}/{{project_name_short_lowercase}}-wiki-html {{project_name_short}} wiki as <code>HTML</code>]
-** No automated path to restoration.
+* https://github.com/{{project_name_short}}/{{project_name_short_lowercase}}-wiki-backup
 
 = Forum Backups =
 For archives and developers only.
