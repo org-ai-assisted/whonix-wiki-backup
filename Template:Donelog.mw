@@ -19,13 +19,19 @@
 |text=Completed, archived web development tasks
 }} {{check-yes}}
 
-{{IconSet|h4|7}} {{check-yes}} [[Documentation]] {{check-yes}} [[Advanced Documentation]] {{check-yes}} [[Design]] {{check-yes}} [[Special:RecentChanges|Wiki Edit History Log]] <ref>Requires a free account as per [[Wiki History]].</ref> {{check-yes}}
+{{IconSet|h4|7}} {{check-yes}} [[Documentation]] {{check-yes}}
 
-{{IconSet|h4|8}} {{check-yes}} [https://forums.{{project_clearnet}}/u/patrick/activity Developer Patrick: forum development and support activity] {{check-yes}}
+{{IconSet|h4|8}} {{check-yes}} [[Advanced Documentation]] {{check-yes}}
 
-{{IconSet|h4|9}} {{check-yes}} [https://forums.{{project_clearnet}}/u/arraybolt3/activity Developer arraybolt3: forum development and support activity] {{check-yes}}
+{{IconSet|h4|9}} {{check-yes}} [[Design]] {{check-yes}}
 
-{{IconSet|h4|10}} {{check-yes}} [[About|{{project_name_short}}]] is [[Based on Kicksecure]], maintained by many of the same contributors ([[Contributors|Whonix]]; {{kicksecure_wiki
+{{IconSet|h4|10}} {{check-yes}} [[Special:RecentChanges|Wiki Edit History Log]] <ref>Requires a free account as per [[Wiki History]].</ref> {{check-yes}}
+
+{{IconSet|h4|11}} {{check-yes}} [https://forums.{{project_clearnet}}/u/patrick/activity Developer Patrick: forum development and support activity] {{check-yes}}
+
+{{IconSet|h4|12}} {{check-yes}} [https://forums.{{project_clearnet}}/u/arraybolt3/activity Developer arraybolt3: forum development and support activity] {{check-yes}}
+
+{{IconSet|h4|13}} {{check-yes}} [[About|{{project_name_short}}]] is [[Based on Kicksecure]], maintained by many of the same contributors ([[Contributors|Whonix]]; {{kicksecure_wiki
 |wikipage=Contributors
 |text=Kicksecure
 }}). {{check-yes}}
