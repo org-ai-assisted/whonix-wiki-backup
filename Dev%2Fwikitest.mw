@@ -283,10 +283,6 @@ CodeSelect "Hello World" but as a default button (buttonImage=)
 
 {{CodeSelect|code=echo "Hello World"|buttonImage=}}
 
-CodeSelect "Hello World" button image, eager loading
-
-{{CodeSelect|code=echo "Hello World"|buttonImage=/w/images/8/8c/Supermenu3.png|buttonImageEager=true}}
-
 CodeSelect with a target pre element
 
 {{CodeSelect|target=#my-codeselect-target-example1}}
