@@ -67,7 +67,7 @@ Tor verify exit code: 0
 |                     Tor Full Report                              |
 \===================================================================/
 Aug 09 19:29:56.669 [notice] Tor 0.3.3.9 (git-ca1a436fa8e53a32) running on Linux with Libevent 2.0.21-stable, OpenSSL 1.1.0f, Zlib 1.2.8, Liblzma 5.2.2, and Libzstd 1.1.2.
-Aug 09 19:29:56.669 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://archive.ph/o/Aj1oi/https://www.torproject.org/download/download%23warning
+Aug 09 19:29:56.669 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://www.torproject.org/download/download#warning
 Aug 09 19:29:56.669 [notice] Read configuration file "/usr/share/tor/tor-service-defaults-torrc".
 Aug 09 19:29:56.669 [notice] Read configuration file "/etc/tor/torrc".
 Aug 09 19:29:56.672 [notice] You configured a non-loopback address '10.137.8.1:5300' for DNSPort. This allows everybody on your local network to use your machine as a proxy. Make sure this is what you wanted.
@@ -109,7 +109,7 @@ Started Anonymizing overlay network for TCP (multi-instance-master).
 /run/tor/log:
 
 Jan 20 11:50:47.733 [notice] Tor 0.4.4.6 running on Linux with Libevent 2.1.8-stable, OpenSSL 1.1.1d, Zlib 1.2.11, Liblzma 5.2.4, and Libzstd 1.3.8.
-Jan 20 11:50:47.733 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://archive.ph/o/Aj1oi/https://www.torproject.org/download/download%23warning
+Jan 20 11:50:47.733 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://www.torproject.org/download/download#warning
 Jan 20 11:50:47.000 [notice] Bootstrapped 0% (starting): Starting
 Jan 20 11:50:48.000 [notice] Starting with guard context "default"
 Jan 20 11:50:48.000 [notice] Signaled readiness to systemd
