@@ -120,12 +120,7 @@ No special measures were taken to enforce avoiding use of the internet. When cli
 }}
 
 = Limitations =
-* The search and the link previews are not expected to work, because web browsers normally block loading their data from disk. To find a page, open the list of all pages:
-
-{{CodeSelect|code=
-x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/Special:AllPages.html
-}}
-
+* The search and the link previews need JavaScript. Without JavaScript, the search icon opens a list of all pages instead.
 * On Windows, the download is expected to fail.
 
 {{Collapsible
