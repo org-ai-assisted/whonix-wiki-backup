@@ -107,7 +107,7 @@ Over the last decade, the Tor Project has been fairly consistent in advising aga
 
 <blockquote>Combined, they present a variety of reasons why running any Bittorrent traffic over Tor isn't going to get you the privacy that you might want.
 
-So what's the fix? There are two answers here. The first answer is "don't run Bittorrent over Tor". We've been saying for years not to run Bittorrent over Tor, because the Tor network [https://blog.torproject.org/why-tor-slow-and-what-were-going-do-about-it/ can't handle the load]; perhaps these attacks will convince more people to listen. The second answer is that if you want your Bittorrent client to actually provide privacy when using a proxy, you need to get the application and protocol developers to fix their applications and protocols. [https://archive.ph/y4ruW Tor can't keep you safe if your applications leak your identity].</blockquote>
+So what's the fix? There are two answers here. The first answer is "don't run Bittorrent over Tor". We've been saying for years not to run Bittorrent over Tor, because the Tor network [https://blog.torproject.org/why-tor-slow-and-what-were-going-do-about-it/ can't handle the load]; perhaps these attacks will convince more people to listen. The second answer is that if you want your Bittorrent client to actually provide privacy when using a proxy, you need to get the application and protocol developers to fix their applications and protocols. [https://{{archive_today_domain}}/y4ruW Tor can't keep you safe if your applications leak your identity].</blockquote>
 
 In the same post, Tor developer phobos stated: <ref>
 https://blog.torproject.org/comment/5541#comment-5541

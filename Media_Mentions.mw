@@ -54,8 +54,8 @@ https://www.xda-developers.com/i-tried-this-secure-and-privacy-first-os-that-run
 * [https://theintercept.com/2015/09/16/getting-hacked-doesnt-bad/ '''The Intercept''' - With Virtual Machines, Getting Hacked Doesn't Have To Be That Bad]
 * [https://www.theregister.com/2012/11/13/whonix/ '''The Register''' - Biting the hand that feeds IT - Devs cook up 'leakproof' all-Tor untrackable platform]
 * [https://blog.torproject.org/tor-heart-whonix '''The Tor Project''' - torproject.org - Tor at the Heart: {{project_name_short}}]
-* [https://www.tomshardware.com/news/qubes-os-3.0-whonix-integration,30219.html '''Tom's Hardware''' - The authority on tech: Security-Focused Qubes OS 3.0 With Integrated {{project_name_short}} Template Now Available] ([https://archive.ph/4Ho8R archive.is])
-* [https://www.tomshardware.com/uk/news/edward-snowden-favorite-security-tools,30507.html '''Tom's Hardware''' - The authority on tech - These Are Edward Snowden's Favorite Security Tools (That Anyone Can Use)] ([https://archive.ph/1DoU7 archive.ph])
+* [https://www.tomshardware.com/news/qubes-os-3.0-whonix-integration,30219.html '''Tom's Hardware''' - The authority on tech: Security-Focused Qubes OS 3.0 With Integrated {{project_name_short}} Template Now Available] ([https://{{archive_today_domain}}/4Ho8R {{archive_today_domain}}])
+* [https://www.tomshardware.com/uk/news/edward-snowden-favorite-security-tools,30507.html '''Tom's Hardware''' - The authority on tech - These Are Edward Snowden's Favorite Security Tools (That Anyone Can Use)] ([https://{{archive_today_domain}}/1DoU7 {{archive_today_domain}}])
 * [https://web.archive.org/web/20220119234124/https://bibliotecapleyades.net/Sociopolitica/sociopol_internet135.htm '''VirtualThreat''' - Evade Government Surveillance And Stay Anonymous]
 * [https://www.voiceofgreyhat.com/2012/10/Whonix-Anonymous-Operating-System.html '''VOICE OF GREY HAT''' - {{project_name_short}} -Anonymous Operating System Based on Debian/GNU Linux & Tor]
 * [https://www.wilderssecurity.com/threads/whonix-vs-tor-browser-bundle-vs-tails-which-offers-the-greatest-anonymity.358318/ '''WILDERS SECURITY FORUMS''' - {{project_name_short}} vs Tor Browser Bundle vs Tails...which offers the greatest anonymity?]
@@ -222,7 +222,7 @@ Print:
 
 = Quotes =
 
-<ref>https://archive.ph/ydzaW</ref>
+<ref>https://{{archive_today_domain}}/ydzaW</ref>
 
 <blockquote>
 Whonix is great because you can be confident that everything you do in the workstation VM is anonymously going through the Tor network. That means that hackers won't be able to deanonymize you, unless they can escape from your VM." - [https://theintercept.com/2015/09/16/getting-hacked-doesnt-bad/ Micah Lee, Journalist and Security Engineer at The Intercept and Advocate for Freedom of the Press, Developer of OnionShare and Tor Browser Launcher.]

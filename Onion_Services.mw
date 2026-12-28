@@ -67,10 +67,10 @@ Onion addresses do not require Secure Sockets Layer (SSL) or Transport Layer Sec
 https://en.wikipedia.org/wiki/Transport_Layer_Security
 </ref>, because connections to Tor onion services are end-to-end encrypted by default. <ref>
 To be exact, only tor-to-tor, see [[Onion_Services#Notes_about_End-to-end_Security_of_Onion_Services|Notes about End-to-end Security of Onion Services]].
-</ref> <ref> https://archive.ph/qCRb5</ref> This is handy, as it is unnecessary to bother with self signed certificates or certificate authorities.
+</ref> <ref> https://{{archive_today_domain}}/qCRb5</ref> This is handy, as it is unnecessary to bother with self signed certificates or certificate authorities.
 
 Another interesting onion service property is they can serve as a drop-in Global Server Load Balancing and Layer 3 DDoS-resistance solution. <ref>
-https://archive.ph/Aaqsz
+https://{{archive_today_domain}}/Aaqsz
 </ref> This raises the bar to withstanding attacks that the entire Tor network can tolerate; the same applies to [[I2P|I2P Eepsites]]. Tor can also be considered a very simple to configure, encrypted transport alternative to IPSec. <ref>
 https://lists.torproject.org/pipermail/tor-talk/2016-October/042360.html
 </ref>

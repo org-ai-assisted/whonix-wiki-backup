@@ -2208,7 +2208,7 @@ KSM is a memory de-duplication feature that conserves memory by combining identi
 https://web.archive.org/web/20130210040731/https://staff.aist.go.jp/c.artho/papers/EuroSec2011-suzaki.pdf
 </ref> This feature is disabled in cloud tenancy environments and can also allow attackers to modify/steal APT keys and source lists of the host. <ref>
 * [https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_razavi.pdf Flip Feng Shui: Hammering a Needle in the Software Stack]
-* https://archive.ph/aB7Kg
+* https://{{archive_today_domain}}/aB7Kg
 </ref>
 
 === File-system Dedupe ===

@@ -535,7 +535,7 @@ Different archive link tests, wrapped in div.info-box to prevent over-width on m
 |text=Main Link
 |https://www.kicksecure.com/
 |https://web.archive.org/https://www.kicksecure.com/
-|https://archive.today/https://www.kicksecure.com/
+|https://{{archive_today_domain}}/https://www.kicksecure.com/
 |https://whonix.org/kicksecure-backup
 |https://whonix.org/kicksecure-backup2
 |http://www.w5j6stm77zs6652pgsij4awcjeel3eco7kvipheu6mtr623eyyehj4yd.onion/
@@ -548,7 +548,7 @@ Different archive link tests, wrapped in div.info-box to prevent over-width on m
 |https://www.test.com
 |http://www.w5j6stm77zs6652pgsij4awcjeel3eco7kvipheu6mtr623eyyehj4yd.onion/
 |https://web.archive.org/https://www.test.com
-|https://archive.today/https://www.test.com
+|https://{{archive_today_domain}}/https://www.test.com
 }}
 * text, 1 onion url
 ** expected: onion url used for main link and for first icon
@@ -1737,7 +1737,7 @@ The following are all external links
 
 # This is an onion main link. One icon link with onion icon and main link expected http://www.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion/
 # This is an archive.org main link. One icon link with archive.org icon and main link expected https://web.archive.org/web/https://forums.whonix.org/t/flatpak-as-a-software-source-flathub-as-a-source-of-software/8500/61
-# This is an archive.today main link. One icon link with archive.today icon and main link expected https://archive.ph/https://forums.whonix.org/t/flatpak-as-a-software-source-flathub-as-a-source-of-software/8500/61
+# This is an archive.today main link. One icon link with archive.today icon and main link expected https://{{archive_today_domain}}/https://forums.whonix.org/t/flatpak-as-a-software-source-flathub-as-a-source-of-software/8500/61
 # This is normal link. Two icon links expected. One icon link with archive.org logo and web.archive.org/[main-url], one icon link with archive.today logo and archive.today/[main-url] expected. https://www.whonix.org/
 
 = H1 =

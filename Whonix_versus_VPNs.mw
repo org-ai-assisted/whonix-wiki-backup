@@ -329,7 +329,7 @@ VPN providers represent a single point/entity of potential failure. Unlike Tor w
 * share information with adversaries
 * fail to keep servers secure (see this recent {{ExtLink
 |https://nordvpn.com/blog/torguard-lawsuit/
-|https://archive.ph/5Vd6F
+|https://{{archive_today_domain}}/5Vd6F
 |text=TorGuard server configuration file error
 }}
 |-
@@ -530,7 +530,7 @@ Why compare {{project_name_short}} with VPN providers? Aren't VPN providers in a
 Examples of VPNs being advertised as anonymity tools:
 
 * [https://web.archive.org/web/20220923174155/https://archive.ph/Q8Dz0 A popular VPN provider is advertising] <ref>
-[https://archive.ph/Q8Dz0 archive.ph]
+[https://{{archive_today_domain}}/Q8Dz0 {{archive_today_domain}}]
 </ref> quote: <blockquote>Best VPN for privacy and anonymity</blockquote>
 * [https://web.archive.org/web/20220923173349/https://play.google.com/store/search?q=anonymous%20vpn&c=apps A search query for <code>anonymous vpn</code> on Google Play store.]
 * Search query for <code>anonymous online</code> on the Google search engine. The first 3 search results are VPN related advertisements.

@@ -1139,7 +1139,7 @@ Even if the user's destination does not itself surreptitiously sniff their biome
 
 [8] Achieving High Resolution Timer Events in Virtualized Environment https://web.archive.org/web/20220716012044/http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4503740/pdf/pone.0130887.pdf
 
-[9] https://archive.ph/20160528163257/http://dataprotectioncenter.com/featured/keystroke-profiling/
+[9] https://{{archive_today_domain}}/20160528163257/http://dataprotectioncenter.com/featured/keystroke-profiling/
 
 [10] https://arstechnica.com/information-technology/2015/07/how-the-way-you-type-can-shatter-anonymity-even-on-tor/
 
@@ -1508,10 +1508,10 @@ No need to play around with the defaults. ksmtuned should handle memory overcomm
 
 More accurate instructions on starting ksm and ksmtuned services and keeping them that way at boot. They will be summarized in the documentation too:
 
-https://archive.ph/jwgVS
-https://archive.ph/TSWww
-https://archive.ph/6HBJc
-https://archive.ph/5EWIv
+https://{{archive_today_domain}}/jwgVS
+https://{{archive_today_domain}}/TSWww
+https://{{archive_today_domain}}/6HBJc
+https://{{archive_today_domain}}/5EWIv
 
 TO DO: packaging <nowiki>https://github.com/Whonix/Whonix/issues/39#issuecomment-53991872</nowiki>
 

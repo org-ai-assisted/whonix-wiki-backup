@@ -63,7 +63,7 @@ Vodafone; Philips; TUI Cruises; Verizon; Scotts
 |author={{ExtLink
 |https://mouseflow.com/
 |https://web.archive.org/web/20250408184041/https://mouseflow.com/
-|https://archive.is/0CfNZ
+|https://{{archive_today_domain}}/0CfNZ
 |text=mouseflow
 }}
 }}
@@ -119,19 +119,19 @@ Tor Browser uses NoScript when in "Safest" mode. It is not yet clear whether thi
 Without NoScript, CSS can do the same tracking as JavaScript. <ref>
 * {{ExtLink
 |https://web.archive.org/web/20190510191716if_/https://twitter.com/davywtf/status/1124146339259002881
-|https://archive.is/sxD3n
+|https://{{archive_today_domain}}/sxD3n
 }}
 * {{ExtLink
 |https://gist.github.com/wybiral/c8f46fdf1fc558d631b55de3a0267771
 |https://web.archive.org/web/20190612061243/https://gist.github.com/wybiral/c8f46fdf1fc558d631b55de3a0267771
-|https://archive.is/FUZmN
+|https://{{archive_today_domain}}/FUZmN
 }}
 </ref>
 
 [[Tor Browser]] (a browser that helps you stay anonymous online) bug report: {{ExtLink
 |https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/30392
 |https://web.archive.org/web/20250413102940/https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/30392
-|https://archive.ph/6pYBT
+|https://{{archive_today_domain}}/6pYBT
 |text=CSS features allow real-time tracking
 }}
 

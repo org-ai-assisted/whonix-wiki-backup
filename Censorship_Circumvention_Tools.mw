@@ -59,7 +59,7 @@ This page is about the censorship circumvention tools other than [[Bridges|Tor B
 
 ===Static Web Mirrors===
 * https://www.archive.org
-* https://archive.ph/
+* https://{{archive_today_domain}}/
 * https://cachedview.com/
 * https://web.archive.org/web/20190319140019/http://www.cachedpages.com/
 * https://web.archive.org/web/20170222180651/http://www.google-cache.de/

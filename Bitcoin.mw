@@ -121,7 +121,7 @@ Although convenient, it is risky to store Bitcoins via an eWallet on a third-par
 * utilize a strong username and password combination
 * for additional recommendations, refer to [https://en.bitcoin.it/wiki/Browser-based_wallet this Bitcoin wiki entry].
 
-For the administration of minuscule amounts, consider [https://localbitcoins.com/ LocalBitcoins]; registration is not necessary. [https://archive.ph/kdmu InstaWallet] was previously listed here because it allowed access to the eWallet with a unique link that was generated once you entered the website; there was no password protection. However, the service was compromised in 2013 and it then closed down. <ref>https://en.bitcoin.it/wiki/Instawallet</ref> Interested readers can research other possible services.
+For the administration of minuscule amounts, consider [https://localbitcoins.com/ LocalBitcoins]; registration is not necessary. [https://{{archive_today_domain}}/kdmu InstaWallet] was previously listed here because it allowed access to the eWallet with a unique link that was generated once you entered the website; there was no password protection. However, the service was compromised in 2013 and it then closed down. <ref>https://en.bitcoin.it/wiki/Instawallet</ref> Interested readers can research other possible services.
 
 <font size="-3">{{JonDos}} The "eWallets" chapter of the {{project_name_long}} Money wiki page contains content from the [https://web.archive.org/web/20211101204800/https://anonymous-proxy-servers.net/en/help/premium_jondo4.html JonDonym anonymous payment page].</font>
 

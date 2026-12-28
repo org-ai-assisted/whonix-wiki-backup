@@ -56,7 +56,7 @@ In alphabetical order, the following projects have significantly influenced deve
 
 * [https://geti2p.net/ I2P]
 * [https://web.archive.org/web/20230329090736/https://anonymous-proxy-servers.net/ JonDonym]
-* [https://dee.su/liberte Liberte Linux] ([https://archive.ph/LfE9n archive.ph])
+* [https://dee.su/liberte Liberte Linux] ([https://{{archive_today_domain}}/LfE9n {{archive_today_domain}}])
 
 == Sources ==
 
@@ -103,7 +103,7 @@ There are a number of projects that share security and anonymity goals with {{pr
 * '''[https://gitlab.torproject.org/legacy/trac/-/wikis/doc/TransparentProxy Tor Project Transparent Proxy]:''' Now outdated, but it offers: transparent anonymizing traffic for a specific user; local redirection through Tor; an anonymizing middlebox; and local redirection and an anonymizing middlebox. <ref>The configuration closest to {{project_name_short}} is the anonymizing middlebox ({{project_name_short}} is an isolating proxy).</ref> <ref>The guide also notes: ''"See {{project_name_short}} for a complete, ready-made VM based solution (alternatively using multiple physical computers) built around the Isolating Proxy and Transparent Proxy Anonymizing Middlebox design."''</ref>
 * '''[https://gitlab.torproject.org/legacy/trac/-/wikis/doc/TransocksifyingTor Transocksifying Tor]:''' This method to use a different firewall with DNT is now outdated, since it was only needed when Tor did not natively support TransPort.
 * '''[https://gitlab.torproject.org/legacy/trac/-/wikis/doc/TorVPN TorVPN]:''' The abandoned and unfinished predecessor to TorBOX. <ref>TorBOX was later renamed to {{project_name_short}}.</ref>
-* Old instructions from [https://archive.ph/20140610220929/http://board.gulli.com/thread/993224-tutorial-alle-tcp-ip-verbindung-eines-vmware-guests-automatisch-ueber-tor-leiten board.gulli.com]: Complicated German instructions to utilize TransPort back when it was not natively supported by Tor.
+* Old instructions from [https://{{archive_today_domain}}/20140610220929/http://board.gulli.com/thread/993224-tutorial-alle-tcp-ip-verbindung-eines-vmware-guests-automatisch-ueber-tor-leiten board.gulli.com]: Complicated German instructions to utilize TransPort back when it was not natively supported by Tor.
 * [https://ra.fnord.at/2011/05/easy-and-secure-anonymous-internet-usage/index.html Easy and secure anonymous internet usage] by ra (an anonymous author). <ref>The source code can be viewed [https://github.com/ra--/Tor-gateway/wiki here].</ref>
 
 = {{project_name_short}} History =
@@ -122,14 +122,14 @@ Appreciation is expressed to [https://web.archive.org/web/20230329090736/https:/
 
 * '''JonDonym:'''
 ** https://web.archive.org/web/20131225084524/
-** https://web.archive.org/web/20131225084524/https://anonymous-proxy-servers.net/forum/viewtopic.php?p=31220 <ref>https://archive.ph/PkAs8</ref>
+** https://web.archive.org/web/20131225084524/https://anonymous-proxy-servers.net/forum/viewtopic.php?p=31220 <ref>https://{{archive_today_domain}}/PkAs8</ref>
 
 * '''Libert&eacute; Linux:'''
-** https://dee.su/ ([https://archive.ph/QY0Wg archive.ph]) <ref>
+** https://dee.su/ ([https://{{archive_today_domain}}/QY0Wg {{archive_today_domain}}]) <ref>
 * broken link: <nowiki>http://forum.dee.su/#Topic/65650000000234021</nowiki>
-* https://archive.ph/6YjSp
+* https://{{archive_today_domain}}/6YjSp
 </ref>
-** https://archive.ph/6YjSp
+** https://{{archive_today_domain}}/6YjSp
 **
 
 == Website License ==
