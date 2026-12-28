@@ -48,12 +48,6 @@ x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/Docu
 No special measures were taken to enforce avoiding use of the internet. When clicking external links, the internet will be used. Browsing offline documentation pages might result in external internet connections. If external content must not be loaded, disable the networking of the virtual machine or the host computer.
 }}
 
-{{mbox
-| image   = [[File:Ambox_warning_pn.svg.png|40px|alt=warning]]
-| text    =
-Offline documentation will likely be older than online documentation. For time critical issues, such as version numbers, refer to the online version.
-}}
-
 = Limitations =
 * The search and the link previews are not expected to work, because web browsers normally block loading their data from disk. To find a page, open the list of all pages:
 
@@ -62,7 +56,6 @@ x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/Spec
 }}
 
 * The donation links in the pop-up window of download buttons do not work.
-* The download can be older than the website.
 * On Windows, the download is likely to be incomplete, because many file names contain a colon (<code>:</code>).
 
 = Forum Discussion =
