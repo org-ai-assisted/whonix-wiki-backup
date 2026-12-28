@@ -36,6 +36,77 @@ Open the documentation index in a web browser. Links between pages work from dis
 x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/Documentation.html
 }}
 
+Your copy does not update itself. To update it:
+
+{{CodeSelect|code=
+git -C ~/Downloads/{{project_name_short_lowercase}}-wiki-static pull
+}}
+
+= Digital Signature Verification =
+{{always_verify_signatures_reminder}}
+
+{{Collapsible
+|title=Verify the digital signature of the offline documentation. Press on expand on the right.
+|smallTitle=true
+|content=
+The download is signed with the key that is used for wiki deployments. This is not the [[Signing_Key|{{project_name_short}} signing key]].
+
+{{IconSet|h2|1}} Navigate to the downloaded folder.
+
+{{CodeSelect|code=
+cd ~/Downloads/{{project_name_short_lowercase}}-wiki-static
+}}
+
+{{IconSet|h2|2}} Display the fingerprint of the key.
+
+The key is part of the file <code>openpgp-policy.toml</code>.
+
+{{CodeSelect|code=
+gpg --keyid-format long --with-fingerprint --show-keys openpgp-policy.toml
+}}
+
+{{IconSet|h2|3}} Compare the fingerprint.
+
+It must be exactly the same as the fingerprint below. Compare with this page on the website, not with the downloaded copy of this page.
+
+<pre>
+9691 F1EF E3BF 6A7C 8F1B  B08A 215A B522 B0F0 393A
+</pre>
+
+{{do_not_continue_on_gpg_verification_errors}}
+
+{{IconSet|h2|4}} Import the key.
+
+{{CodeSelect|code=
+gpg --import openpgp-policy.toml
+}}
+
+{{IconSet|h2|5}} Verify the signature.
+
+{{CodeSelect|code=
+git verify-commit HEAD
+}}
+
+{{IconSet|h2|6}} Check the output of the verification step.
+
+{{GnuPG-Success}}
+
+<pre>
+gpg: Good signature from "&lt;assisted-by-ai@users.noreply.github.com&gt;" [unknown]
+Primary key fingerprint: 9691 F1EF E3BF 6A7C 8F1B  B08A 215A B522 B0F0 393A
+</pre>
+
+The primary key fingerprint must match, too. The output might include the following warning.
+
+{{GnuPG-Warning|key=wiki deployment key}}
+
+{{gpg_signature_timestamp}}
+
+{{IconSet|h2|7}} Done.
+
+After each update, repeat steps 5 and 6.
+}}
+
 = Advantages =
 * Improved privacy. Pages are read from disk instead of being requested from the website.
 
@@ -55,8 +126,15 @@ No special measures were taken to enforce avoiding use of the internet. When cli
 x-www-browser ~/Downloads/{{project_name_short_lowercase}}-wiki-static/wiki/Special:AllPages.html
 }}
 
-* The donation links in the pop-up window of download buttons do not work.
-* On Windows, the download is likely to be incomplete, because many file names contain a colon (<code>:</code>).
+* On Windows, the download is expected to fail.
+
+{{Collapsible
+|title=Windows: reason and workaround. Press on expand on the right.
+|smallTitle=true
+|content=
+* '''Reason:''' Many file names contain a colon (<code>:</code>), for example <code>Special:AllPages.html</code>. Windows does not allow a colon in file names. Git for Windows is therefore expected to refuse to write the files.
+* '''Workaround:''' Use the instructions on this page inside the [https://learn.microsoft.com/en-us/windows/wsl/install Windows Subsystem for Linux (WSL)]. Download to the Linux home folder, not to a Windows drive such as <code>/mnt/c</code>. Open the pages with a web browser that is installed inside WSL. This workaround has not been tested.
+}}
 
 = Forum Discussion =
 https://forums.whonix.org/t/offline-documentation-discussion/413/89
