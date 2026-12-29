@@ -1923,7 +1923,7 @@ Tor Browser does not start if the home folder is mounted with <code>noexec</code
 Platform specific.
 
 * [[Non-Qubes-Whonix|{{non_q_project_name_short}}]]: Affected.
-* [[Qubes|{{q_project_name_short}}]]: App Qubes are affected. Disposables are not affected, because the Tor Browser folder is mounted with execution allowed at boot, before the user session starts.
+* [[Qubes|{{q_project_name_short}}]]: Affected, including Disposables.
 
 '''Why Tor Browser needs exec:''' Most applications are installed by APT into <code>/usr</code>, where programs may run. Tor Browser is installed into the home folder, because The Tor Project does not provide release versions as a Debian package:
 
