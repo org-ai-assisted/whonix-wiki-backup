@@ -21,7 +21,7 @@ __FORCETOC__
 
 * [[File:logo-linux-500x500.png|15px|link=|alt=]] [[Verify_the_images_using_Linux|Linux]]
 * [[File:Logo-windows-500x500.png|15px|link=|alt=]] [[Verify_the_images_using_Windows|Windows using Gpg4win]]
-* [[File:logo-apple-500x500.png|15px|alt=]] [[Verify_the_images_using_macOS|macOS using GPGTools]]
+* [[File:logo-apple-500x500.png|15px|link=|alt=]] [[Verify_the_images_using_macOS|macOS using GPGTools]]
 
 Also see: [[VirtualBox/Appliance is not signed|VirtualBox <code>Appliance is not signed</code> Error Message]].
 
