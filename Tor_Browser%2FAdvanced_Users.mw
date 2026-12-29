@@ -1151,6 +1151,7 @@ Updating Tor Browser works differently in Debian and other Linux distributions g
 
 * [https://gitlab.torproject.org/legacy/trac/-/issues/5236 Make a deb of the Torbrowser and add to repository]
 * [https://gitlab.torproject.org/legacy/trac/-/issues/3994 Get TorBrowser in Debian]
+* [https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/41179 Enable build of rpm and deb packages in Tor Browser releases]
 
 Tor Browser Developer Georg Koppen (gk) has stated: <ref>
 https://gitlab.torproject.org/legacy/trac/-/issues/5236#comment:45

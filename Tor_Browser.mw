@@ -1912,6 +1912,67 @@ As a workaround:
 
 In {{q_project_name_short}}, see [https://www.qubes-os.org/doc/disposable-customization/ Disposable Customization] to make this change persistent in Disposables.
 
+{{Anchor|Noexec}}
+
+== Tor Browser and noexec ==
+Tor Browser does not start if the home folder is mounted with <code>noexec</code>. This option stops programs from being run directly from the home folder. {{kicksecure_wiki
+|wikipage=Noexec
+|text=remount-secure
+}} sets it at level 3. See that page for the versions in which level 3 is the default.
+
+'''Why Tor Browser needs exec:''' Most applications are installed by APT into <code>/usr</code>, where programs may run. Tor Browser is installed into the home folder, because The Tor Project does not provide release versions as a Debian package:
+
+* [https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/41179 Enable build of rpm and deb packages in Tor Browser releases] (open as of December 2026)
+* [https://gitlab.torproject.org/legacy/trac/-/issues/5236 Make a deb of the Torbrowser and add to repository] (old ticket)
+* [https://gitlab.torproject.org/legacy/trac/-/issues/3994 Get TorBrowser in Debian] (old ticket)
+
+See also [[Tor_Browser/Advanced_Users#Tor_Browser_Update:_Technical_Details|Tor Browser Update: Technical Details]].
+
+'''Security impact:''' Level 2 allows programs to run from <code>/home</code> (all accounts) and <code>/root</code>. Most other data directories keep <code>noexec</code>.<ref>
+There is no exception for only the Tor Browser folder, for these reasons:
+
+* '''Little gain:''' The user account must be able to write to the Tor Browser folder, because Tor Browser keeps its user data there and updates itself. Malware running under the same account can therefore also copy itself into that folder and run from there. An exception would only stop malware that does not look for such a folder.
+* '''Risk:''' Only root can change mount options, but the folder is inside a home folder controlled by the user account. Malware could replace the folder with a symbolic link at the right moment (race condition), so that root allows execution in a different location.
+* '''Reliability:''' Changing mount options later does not reach sessions that already have their own mount namespace. See {{kicksecure_wiki
+|wikipage=Dev/remount-secure#Remounting_does_not_reach_other_mount_namespaces
+|text=Remounting does not reach other mount namespaces
+}}.
+
+Exception: in {{q_project_name_short}} Disposables, the Tor Browser folder is mounted with execution allowed at boot, before the user session starts.
+</ref>
+
+'''Allow Tor Browser to start:'''
+
+'''1.''' Open {{kicksecure_wiki
+|wikipage=System_Maintenance_Panel
+|text=System Maintenance Panel
+}}.
+
+Platform specific.
+
+* [[Non-Qubes-Whonix|{{non_q_project_name_short}}]]: Boot into the {{kicksecure_wiki
+|wikipage=Sysmaint
+|text=SYSMAINT session
+}}. The panel starts automatically.
+* [[Qubes|{{q_project_name_short}}]]: In Template <code>{{project_name_workstation_template}}</code>, run <code>sysmaint-panel</code> in a terminal.
+
+'''2.''' Open <code>Mount Security Options</code> and select a setting that does not enable <code>noexec</code> on <code>/home</code>.
+
+Alternatively, set level 2 on the command line.
+
+{{CodeSelect|code=
+sudo remount-secure --set-level 2
+}}
+
+'''3.''' Restart.
+
+Platform specific.
+
+* [[Non-Qubes-Whonix|{{non_q_project_name_short}}]]: Reboot into the USER session.
+* [[Qubes|{{q_project_name_short}}]]: Shut down the Template, then restart the App Qube.
+
+'''Undo:''' Repeat these steps with level <code>3</code>. Tor Browser will then no longer start.
+
 == Permission Issues ==
 <ref>
 https://www.reddit.com/r/Whonix/comments/ky7jqr/troubleshooting_i_just_installed_whonix_when_i/
