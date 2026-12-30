@@ -159,7 +159,15 @@ IPv6 autoconfiguration should now work in libvirt.
 |addToClass=info-box
 |active=false
 |content=
-Qubes OS does support IPv6, but it is turned off by default. To turn it on, follow the guide in the [https://doc.qubes-os.org/en/latest/developer/system/networking.html#ipv6 Qubes OS networking documentation].
+Qubes OS does support IPv6, but it is turned off by default.
+
+Enable it for the qube that is connected to the Internet, by default <code>sys-net</code>. The qubes behind it, including {{project_name_gateway_short}} and {{project_name_workstation_short}}, then use IPv6 too. In dom0, run:
+
+{{CodeSelect|code=
+qvm-features sys-net ipv6 1
+}}
+
+Restart <code>sys-net</code> and all qubes connected to it. For details, see the [https://doc.qubes-os.org/en/latest/developer/system/networking.html#ipv6 Qubes OS networking documentation].
 }} <!-- close tab: Qubes OS -->
 
 }} <!-- close Controller: VirtualBox, KVM, Qubes OS -->
