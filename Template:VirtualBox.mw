@@ -18,19 +18,14 @@ Please follow these steps to install {{project_name_short}} {{{flavor_case_sensi
 |content=
 
 {{DownloadTableUnified
-|url={{{url}}}
-|os=virtualbox
-|os_pretty=VirtualBox
+|project_name={{project_name_short}}
+|os_keyword=virtualbox
+|os_name=VirtualBox
 |version_type=stable
-|project={{{project}}}
 |flavor={{{flavor}}}
-|flavor_case_sensitive={{{flavor_case_sensitive}}}
 |after_slash=ova
 |extension=Intel_AMD64.ova
 |version={{VersionNew}}
-|appendix={{{appendix}}}
-|signing={{signing_key_main}}
-|signify={{signing_key_main_signify}}
 }} <!-- close DownloadTableUnified -->
 
 }} <!-- close tab: stable -->
@@ -41,19 +36,14 @@ Please follow these steps to install {{project_name_short}} {{{flavor_case_sensi
 |content=
 
 {{DownloadTableUnified
-|url={{{url}}}
-|os=virtualbox
-|os_pretty=VirtualBox
+|project_name={{project_name_short}}
+|os_keyword=virtualbox
+|os_name=VirtualBox
 |version_type=testers
-|project={{{project}}}
 |flavor={{{flavor}}}
-|flavor_case_sensitive={{{flavor_case_sensitive}}}
 |after_slash=ova
 |extension=Intel_AMD64.ova
 |version={{VersionTesters}}
-|appendix={{{appendix}}}
-|signing={{signing_key_main}}
-|signify={{signing_key_main_signify}}
 }} <!-- close DownloadTableUnified -->
 
 }} <!-- close tab: testers -->
