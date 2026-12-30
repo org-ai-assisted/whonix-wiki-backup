@@ -69,7 +69,7 @@ The canary and signature are available here:
 
 * Canary text file: {{ExtLink
 |https://download.{{project_clearnet}}/developer-meta-files/canary/canary.txt
-|http://download.{{project_onion}}/developer-meta-files/canary/canary.txt v3
+|http://download.{{project_onion}}/developer-meta-files/canary/canary.txt
 |text=canary.txt
 }}
 * OpenPGP signature: {{ExtLink
