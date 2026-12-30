@@ -1,0 +1,70 @@
+{{Header}}
+{{Title|title=
+Old Images
+}}
+{{#seo:
+|description=Images that no other page of the {{project_name_short}} wiki shows. Kept because forum posts still show them.
+}}
+{{intro|
+Images that no other page of this wiki shows. Kept because forum posts still show them.
+}}
+= Purpose =
+* The website publishes an image only if a wiki page shows it. This page shows those that only forum posts or the design of the forum use.
+* The web server redirects an old image address, such as <code>/w/images/a/ab/Example.png</code>, to the image published here.
+* Do not remove an image from this page. That breaks the forum posts that show it.
+* When an image is removed from its last other page and a forum post shows it: add it here.
+* Do not use these images for new content. Many show old versions of the software.
+
+= Images =
+<gallery widths=100px heights=100px>
+File:210-Banner.png
+File:Bikeshed_law_of_triviality.png
+File:Changerepositorygui5.png
+File:Disablesuidbinary.jpg
+File:Donate50.png
+File:Download.png
+File:End-of-year-blue.jpg
+File:End-of-year-green.jpg
+File:End-of-year-pause.png
+File:End-of-year-play.png
+File:End-of-year-times.png
+File:End-of-year-yellow.jpg
+File:Feed-icon.jpeg
+File:Grub-live_mode_indicator_in_debian.cleaned.png
+File:Grub-live_mode_indicator_in_kicksecure.cleaned.png
+File:Grub-persistent_mode_indicator_in_debian.cleaned.png
+File:Grub-persistent_mode_indicator_in_kicksecure.cleaned.png
+File:Grub_logo.png
+File:Important.png
+File:Kgpg_key_imported_new.png
+File:Kleopatra_not_enough_information_to_check_signature_validity.png
+File:Kvm-new-logo.svg.png
+File:Live_boot_cropped_more.png
+File:Mobile-1231889640.jpg
+File:Mountoptions.jpg
+File:P_lkrg2.png
+File:Persistent_boot.png
+File:Pgp-inline.png
+File:Pgp-mime.png
+File:Screenshot_arm_page1_cropped.png
+File:Shield.png
+File:Text_x_patch.png
+File:Tor_Browser_Internal_Updater_About_Tor.png
+File:Tor_Browser_Tor_Button_Update_Notification.png
+File:TorBOX_Concept.jpg
+File:True.png
+File:Tux.png
+File:Untrustedrootaccess.jpg
+File:Whonix-tor.svg.png
+File:Whonix-XFCE-screen-resolution-bug-after-workaround.jpeg
+File:Whonix.jpg
+File:Whonix_logo600x321.png
+File:Whonix_News_Blog_opened_offline_created_by_adrelanos.png
+File:Whonix_old_logo.png
+File:Whonix_tzdata_question.png
+File:Windows_logo_-_2012.svg.png
+File:Writing_to_tty1_by_adrelanos.png
+</gallery>
+
+[[Category:Documentation]]
+{{Footer}}
