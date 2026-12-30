@@ -275,23 +275,6 @@ echo test {{!}} xargs echo
 }}
 * test: {{CodeSelect|code=abc}}
 
-CodeSelect "Hello World" but as a button
-
-{{CodeSelect|code=echo "Hello World"|buttonImage=/w/images/8/8c/Supermenu3.png}}
-
-CodeSelect "Hello World" but as a default button (buttonImage=)
-
-{{CodeSelect|code=echo "Hello World"|buttonImage=}}
-
-CodeSelect with a target pre element
-
-{{CodeSelect|target=#my-codeselect-target-example1}}
-<pre id="my-codeselect-target-example1">
-This is
-example 1
-$ sudo apt "example1"
-</pre>
-
 == Collapsible Template ==
 
 Large title
@@ -1176,7 +1159,7 @@ All link tabs below (not Title 01 and Title 02) should be actual links for js us
 
 === Tab Controller : Linked Controllers Test ===
 
-The following controllers will switch in unison. In case of link-tabs (tabs which are pure links) they will not be switched on. Also important: Section 1 and 6 are asynchronously pre-selected. But once you select a tab they will synchronize and stay synchronize (no common use cases but good to know this behavior)
+The following controllers will switch in unison. Also important: Section 1 and 6 are asynchronously pre-selected. But once you select a tab they will synchronize and stay synchronize (no common use cases but good to know this behavior)
 
 {{Tab
 |type=controller
@@ -1588,18 +1571,6 @@ Done.
 === Only visible for JS ===
 
 <div class="show-for-js-only cs-red">Only visible for js</div>
-
-Done.
-
-=== Hide for noJS only ===
-
-<div class="hide-for-nojs-only cs-red">Hide for nojs only</div>
-
-Done.
-
-=== Hide for JS only ===
-
-<div class="hide-for-js-only cs-red">Hide for js only</div>
 
 Done.
 
