@@ -69,7 +69,6 @@ Alternative command:
 {{CodeSelect|code=
 git log -1 --show-signature
 }}
-}}
 </ref>
 
 {{CodeSelect|code=

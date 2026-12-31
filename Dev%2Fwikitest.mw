@@ -171,7 +171,7 @@ Primary key fingerprint: 2133 BC60 0AB1 33E1 D826  D173 FE43 009C 4607 B1FB
 
 === Quotation Template Tests ===
 ==== Functional ====
-Quotation without anything - should show <nowiki>{{{quote}}}</nowiki>
+Quotation without anything - should show <code><nowiki>{{{quote}}}</nowiki></code>
 
 {{Quotation}}
 

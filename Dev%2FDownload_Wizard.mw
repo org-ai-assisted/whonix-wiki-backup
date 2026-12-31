@@ -34,7 +34,7 @@ Dev/Download Wizard
 
 == By Download Method ==
 * http([https://web.archive.org/web/20201214130610/https://github.com/Whonix/Whonix/issues/177 s])
-* <nowiki>[[Download_Security#Onion_Mirror|onion]]</nowiki>
+* <code><nowiki>[[Download_Security#Onion_Mirror|onion]]</nowiki></code>
 * torrent
 
 == By Download Anonymity ==
