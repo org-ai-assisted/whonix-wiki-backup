@@ -1011,23 +1011,23 @@ Same as above, but export as parts
 
 SVG without width or height
 
-{{SVG|Kicksecure-logo-rectangle.svg}}
+{{SVG|Kicksecure-logo-rectangle.svg.png}}
 
 SVG with width 100
 
-{{SVG|Kicksecure-logo-rectangle.svg|width=100}}
+{{SVG|Kicksecure-logo-rectangle.svg.png|width=100}}
 
 SVG with width 100 but as second anonymous parameter
 
-{{SVG|Kicksecure-logo-rectangle.svg|100}}
+{{SVG|Kicksecure-logo-rectangle.svg.png|100}}
 
 SVG with height 50
 
-{{SVG|Kicksecure-logo-rectangle.svg|height=50}}
+{{SVG|Kicksecure-logo-rectangle.svg.png|height=50}}
 
 SVG with 100px as second anonymous parameter and 80px as height parameter. No "px" should be in either the width or height attribute
 
-{{SVG|Kicksecure-logo-rectangle.svg|100px|height=80px}}
+{{SVG|Kicksecure-logo-rectangle.svg.png|100px|height=80px}}
 
 == Tab Controller ==
 
