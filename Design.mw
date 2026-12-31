@@ -211,7 +211,6 @@ Technical Design and Conception of the {{project_name_long}} Anonymous Operating
 <div class="use-3-columns">
 * [[Dev/website|website and wiki HTML / CSS improvements]]
 * [[Dev/Issue_Tracker|Issue, Bug, Feature Request Tracker, phabricator]]
-* [[Dev/CSS|mediawiki CSS]]
 * [[Privacy_Policy|{{project_name_short}}.org Site Security]]
 * [[Dev/OpenPGP Signed Website|OpenPGP Signed Website]]
 * [[Dev/Homepage|Hompage of {{project_name_short}}, Experiments with Browser Load Speed and Content]]
