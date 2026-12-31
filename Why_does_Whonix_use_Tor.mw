@@ -42,9 +42,7 @@ Why does {{project_name_long}} use Tor?
 [[File:Onion_diagram.svg.png|thumb|[[#Onion-Layered Encryption|Tor Onion Encryption Layers Diagram]] ([[#onion_diagram_license|license]])|alt=Diagram of onion routing: a message wrapped in nested encryption layers with keys for Router A, B and C, travelling from source to destination.]]
 [[File:Tor-logo.png|thumb|Tor logo|alt=]]
 [[File:Osi standard logo 0.png|thumb|Tor is Open Source / Freedom Software.|alt=]]
-{{#iconbulletlist:addClass=minimal margin-bottom-20
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-check cs-green,{{project_name_short}} uses Tor because it is the best anonymity network available today.
 

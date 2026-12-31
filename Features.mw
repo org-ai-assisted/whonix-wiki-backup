@@ -155,7 +155,7 @@ Various tunneling permutations are possible and functional in {{project_name_sho
 
 <div class="info-box">
 <div class="mw-collapsible mw-collapsed">
-<div class="fontsize19">Show more</div>
+<div>Show more</div>
 <div class="mw-collapsible-content">
 
 {| class="wikitable"

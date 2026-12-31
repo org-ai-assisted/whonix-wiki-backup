@@ -750,7 +750,6 @@ forum discussion: [https://forums.whonix.org/t/whonix-custom-workstation-small-f
 
 {{#downloadbutton:text=Download {{project_name_customworkstation_short}} (FREE!)
  |url=https://download.{{project_clearnet}}/ova/{{Whonix-Custom-Workstation-Version}}/{{project_name_short}}-CUSTOM-{{Whonix-Custom-Workstation-Version}}.ova
- |os=windows|os=osx|os=linux
 }}
 
 '''2. Download the OpenPGP Signature'''
@@ -759,7 +758,6 @@ Download the corresponding OpenPGP signature.
 
 {{#downloadbutton:text=Download {{project_name_customworkstation_short}} OpenPGP signature (FREE!)
  |url=https://download.{{project_clearnet}}/ova/{{Whonix-Custom-Workstation-Version}}/{{project_name_short}}-CUSTOM-{{Whonix-Custom-Workstation-Version}}.ova.asc
- |os=windows|os=osx|os=linux
 }}
 
 '''3. Verify the Whonix Image'''

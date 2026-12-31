@@ -511,7 +511,6 @@ To add additional RAM to the {{project_name_short}} VM(s), follow the platform-s
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 {{Tab
 |type=section

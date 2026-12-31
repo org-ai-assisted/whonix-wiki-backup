@@ -41,11 +41,9 @@ Your computer's host clock must have an accuracy of at least &plusmn;30 minutes,
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 
 {{Tab
-|addToClass=margin-top-20
 |title= == Linux ==
 |image=[[File:Logo-linux-variety-500x500.png|50px|alt=]]
 |content=
@@ -124,7 +122,6 @@ Reboot and recheck if the clock is correct. Usually it should be. Only in rare c
 The process of correcting the host clock has been completed.
 }}
 {{Tab
-|addToClass=margin-top-20
 |title= == Qubes ==
 |image=[[File:Qubes-logo-icon.png|50px|alt=]]
 |content=
@@ -143,7 +140,6 @@ The process of correcting the host clock has been completed.
 {{IconSet|h2|4}} Done.
 }}
 {{Tab
-|addToClass=margin-top-20
 |title= == Windows ==
 |image=[[File:Logo-windows-500x500.png|50px|alt=]]
 |content=

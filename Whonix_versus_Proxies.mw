@@ -6,9 +6,7 @@ Whonix versus Proxies
 |description=Comparison of Whonix versus Proxies
 }}
 {{other_networks_mininav}}
-{{#iconbulletlist:addClass=minimal
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-times cs-red,<b><a href="/wiki/Whonix_versus_VPNs#VPNs_don't_make_you_anonymous">Proxies don't make you anonymous.</a></b>
 

@@ -43,7 +43,6 @@ Technical readers can refer to the [[Dev/Technical_Introduction|{{project_name_s
 
 {{LeftRightImageText
 |image=Whonix-homepage-main.png
-|addToClass=promo-style
 |imagelink=Download
 |imageAlt=Whonix homepage image
 |text=
@@ -53,11 +52,9 @@ Technical readers can refer to the [[Dev/Technical_Introduction|{{project_name_s
 </p>
 }}
 
-<div class="vspacer-20 margin-top-20"></div>
 
 {{LeftRightImageText
 |image=Kicksecure-promo.jpg
-|addToClass=promo-style
 |imageright=1
 |imagelink=https://www.kicksecure.com
 |imageAlt=Kicksecure promo image
@@ -71,13 +68,11 @@ Technical readers can refer to the [[Dev/Technical_Introduction|{{project_name_s
 <center>
 {{#downloadbutton:text=Download Whonix (FREE)
  |url=/wiki/Download
- |fontsize=22px
 }}
 </center>
 
 {{LeftRightImageText
 |image=Preview-user-groups.jpg
-|addToClass=promo-style
 |imageright=1
 |imagelink=Users_of_Whonix
 |imageAlt=Preview user groups
@@ -88,12 +83,10 @@ The increasing threat of mass surveillance and repression all over the world mea
 </p>
 }}
 
-<div class="vspacer-20 margin-top-20"></div>
 
 {{LeftRightImageText
 |image={{project_name_short}}-concept-detailed.jpg
 |imageAlt={{project_name_short}} detailed concept
-|addToClass=promo-style
 |text=
 <h2>Innovative Architecture</h2>
 <p>
@@ -105,7 +98,6 @@ The former runs Tor processes and acts as a gateway, while the latter runs user 
 <center>
 {{#downloadbutton:text=Download Whonix (FREE)
  |url=/wiki/Download
- |fontsize=22px
 }}
 </center>
 
@@ -113,7 +105,6 @@ The former runs Tor processes and acts as a gateway, while the latter runs user 
 '''Now we're diving deep into what makes {{project_name_short}} great.''' We'll provide a more detailed look and lots of links for you to even more thoroughly study {{project_name_short}}.
 }}
 
-<div class="vspacer-20"></div>
 
 __TOC__
 

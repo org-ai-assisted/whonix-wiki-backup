@@ -1,10 +1,8 @@
 {{#downloadbutton:text=Download {{project_name_short}} LXQt Windows Installer
  |url=https://download.{{project_clearnet}}/windows/{{VersionNew}}/{{project_name_short}}-LXQt-{{VersionNew}}.exe
- |os=windows
 }}
 
 {{#downloadbutton:text=Download {{project_name_short}} LXQt Windows Installer OpenPGP Signature
  |url=https://download.{{project_clearnet}}/windows/{{VersionNew}}/{{project_name_short}}-LXQt-{{VersionNew}}.exe.asc
- |os=windows
  |icon=sig
 }}

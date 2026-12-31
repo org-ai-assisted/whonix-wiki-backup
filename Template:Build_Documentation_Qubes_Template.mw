@@ -254,7 +254,6 @@ Because <code>use-qubes-repo</code> is set, the Qubes packages come from the off
 <code>qubes-builderv2/artifacts/templates/rpm</code>
 
 {{Collapsible
-|smallTitle=true
 |title=Optional: build against a local derivative apt repository (advanced, testing only)
 |content=
 This optional method is for developers who want to test a template build against locally built {{project_name_short}} packages that have not yet been uploaded to any remote repository. It replaces the remote testers repository with a local, on-disk apt repository for the duration of the build. It is only for local testing; it is [[Unsupported|unsupported]] for general use.<ref>A one command convenience wrapper for this, [https://github.com/org-ai-assisted/dist-ai/blob/ai/usr/bin/dm-qubes-template-build <code>dm-qubes-template-build --local-repo</code>], exists in the [https://github.com/org-ai-assisted/dist-ai <code>dist-ai</code>] tooling. It is [https://org-ai-assisted.github.io AI-assisted] and [[Unsupported|unsupported]], and it pins a non-upstream <code>qubes-builderv2</code> fork. Prefer the manual method documented here.</ref>

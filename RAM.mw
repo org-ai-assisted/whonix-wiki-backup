@@ -33,7 +33,6 @@ Users with 4 GB of RAM or less can temporarily assign 512 MB of RAM to {{project
 = {{project_name_short}} RAM and VRAM Defaults =
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 {{Tab
 |active=true

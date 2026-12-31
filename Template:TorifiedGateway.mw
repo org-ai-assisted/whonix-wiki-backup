@@ -1,6 +1,6 @@
 All traffic originating from [[Whonix-Workstation|{{project_name_workstation_long}}]] and [[Whonix-Gateway|{{project_name_gateway_long}}]] is routed to the [[Tor]] software.
 
-<div class="toccolours mw-collapsible mw-collapsed mwc-headline-normal-text-size">
+<div class="toccolours mw-collapsible mw-collapsed">
 For technical details, click on "Learn More" on the right side.
 <div class="mw-collapsible-content">
 * <u>Traffic from {{project_name_gateway_short}} also routed over Tor:</u> Starting from {{project_name_short}} version <code>0.2.1</code>, traffic from {{project_name_gateway_short}} is also routed over Tor. This approach conceals the use of {{project_name_short}} from entities monitoring the network.

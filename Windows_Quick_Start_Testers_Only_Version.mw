@@ -25,7 +25,6 @@ __TOC__
 
 {{#downloadbutton:text=Download {{project_name_short}} LXQt Windows Installer (FREE!)
  |url=https://download.{{project_clearnet}}/windows/{{VersionNew}}/{{project_name_short}}-LXQt-{{VersionNew}}.exe
- |os=windows
 }}
 
 <div class="toccolours mw-collapsible mw-collapsed"  >

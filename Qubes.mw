@@ -16,7 +16,6 @@
 = Overview =
 {{#downloadbutton:text=Download Qubes-Whonix (FREE!)
  |url=Qubes/Install
- |os=qubes
 }}
 
 In this configuration {{project_name_short}} runs on top of Qubes inside virtual machines (VMs), just like any other OS on the same platform (Fedora, Debian, Arch Linux and so on).

@@ -38,7 +38,6 @@ File:Ppc64-logo.svg.png{{!}}{{ComingSoon}}{{nowrap|ppc64el}}{{!}}link=PPC64
 File:Riscv64-logo.svg.png{{!}}{{ComingSoon}}{{nowrap|RISCV64}}{{!}}link=RISCV64
 |heights={{{size}}}
 |widths={{{size}}}
-|class=gallery-items-position-relative
 }}
 {{mbox
 | icon = fa-solid fa-star cs-yellow
@@ -51,5 +50,4 @@ File:Raspberry-pi-logo.svg.png{{!}}{{ComingSoon}}{{nowrap|Raspberry}}&nbsp;{{now
 File:Source-code-icon.png{{!}}Source Code{{!}}link=Dev/Build_Documentation
 |heights={{{size}}}
 |widths={{{size}}}
-|class=gallery-items-position-relative
 }}

@@ -271,7 +271,6 @@ For simplicity, the {{project_name_short}} images should be downloaded and store
 
   {{Tab                      <!-- nested controller -->
   |type=controller
-  |addToClass=margin-top-10
   |content=
 
     {{Tab
@@ -281,7 +280,6 @@ For simplicity, the {{project_name_short}} images should be downloaded and store
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=stable
             |flavor=LXQt
@@ -297,7 +295,6 @@ For simplicity, the {{project_name_short}} images should be downloaded and store
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=testers
             |flavor=LXQt
@@ -318,7 +315,6 @@ For simplicity, the {{project_name_short}} images should be downloaded and store
 
   {{Tab                      <!-- nested controller -->
   |type=controller
-  |addToClass=margin-top-10
   |content=
 
     {{Tab
@@ -328,7 +324,6 @@ For simplicity, the {{project_name_short}} images should be downloaded and store
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=stable
             |flavor=CLI
@@ -343,7 +338,6 @@ For simplicity, the {{project_name_short}} images should be downloaded and store
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=testers
             |flavor=CLI

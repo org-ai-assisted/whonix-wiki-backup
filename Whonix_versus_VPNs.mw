@@ -10,9 +10,7 @@
 [[File:Whonix-vs-vpn.jpg|350px|thumb]]
 -->
 <font size=3>[https://www.youtube.com/watch?v=m-S745kpN6Y Superior anonymity - Whonix vs. VPNs]</font>
-{{#iconbulletlist:addClass=minimal
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-check cs-green,<b>VPNs provide a basic IP hiding feature</b>.
 
@@ -27,9 +25,7 @@
 }}
 __TOC__
 = Summary =
-{{#iconbulletlist:addClass=minimal
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-times cs-red,<b><a href="#VPNs_do_not_even_hide_visited_websites_from_your_Internet_Service_Provider">VPNs do not even hide visited websites from your {{isp}}</a></b>
 

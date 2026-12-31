@@ -47,7 +47,6 @@ git -C ~/Downloads/{{project_name_short_lowercase}}-wiki-static pull
 
 {{Collapsible
 |title=Verify the digital signature of the offline documentation. Press on expand on the right.
-|smallTitle=true
 |content=
 The download is signed with the key that is used for wiki deployments. This is not the [[Signing_Key|{{project_name_short}} signing key]].
 
@@ -125,7 +124,6 @@ No special measures were taken to enforce avoiding use of the internet. When cli
 
 {{Collapsible
 |title=Windows: reason and workaround. Press on expand on the right.
-|smallTitle=true
 |content=
 * '''Reason:''' Many file names contain a colon (<code>:</code>), for example <code>Special:AllPages.html</code>. Windows does not allow a colon in file names. Git for Windows is therefore expected to refuse to write the files.
 * '''Workaround:''' Use the instructions on this page inside the [https://learn.microsoft.com/en-us/windows/wsl/install Windows Subsystem for Linux (WSL)]. Download to the Linux home folder, not to a Windows drive such as <code>/mnt/c</code>. Open the pages with a web browser that is installed inside WSL. This workaround has not been tested.

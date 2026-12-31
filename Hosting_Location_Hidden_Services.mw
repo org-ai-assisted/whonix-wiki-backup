@@ -163,7 +163,6 @@ Notes:
 |contributor=[https://forums.{{project_clearnet}}/users/FranklyFlawless FranklyFlawless]
 |support=[[Community_Support|Community support only!]] / <br/> [https://forums.whonix.org/t/list-of-hosting-providers-that-accept-cryptocurrencies-or-cash-as-payment/8502 List of Hosting Providers That<br/> Accept Cryptocurrencies or Cash as Payment]
 }}
-{{Vspacer|vmargin=-15}}
 {{IntroLike|
 There are many so-called offshore or anonymous web hosting companies. Most of these hosting companies do not really offer anonymity because they usually require valid registration data (phone number, physical address, etc.), forbid registration over Tor, and/or do not offer anonymous payment methods.
 

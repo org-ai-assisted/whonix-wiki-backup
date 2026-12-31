@@ -17,7 +17,6 @@ The {{project_name_short}} Windows Installer for Windows is a simple and fast wa
 
 {{#downloadbutton:text=Download Whonix &trade; LXQt
  |url=/wiki/Windows_Quick_Start
- |os=windows|os=virtualbox
 }}
 
 {{Anchor|Rationale}}

@@ -19,7 +19,6 @@ Please follow these steps to install {{project_name_short}} {{{flavor_case_sensi
 
 {{DownloadTableUnified
 |project_name={{project_name_short}}
-|os_keyword=virtualbox
 |os_name=VirtualBox
 |version_type=stable
 |flavor={{{flavor}}}
@@ -37,7 +36,6 @@ Please follow these steps to install {{project_name_short}} {{{flavor_case_sensi
 
 {{DownloadTableUnified
 |project_name={{project_name_short}}
-|os_keyword=virtualbox
 |os_name=VirtualBox
 |version_type=testers
 |flavor={{{flavor}}}

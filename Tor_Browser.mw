@@ -38,9 +38,7 @@ title=Tor Browser Essentials
 }}
 {{browser_mininav}}
 [[File:Torbrowser_icon.png|thumb|50px|Tor Browser Icon|alt=]]
-{{#iconbulletlist:addClass=minimal margin-bottom-20
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-check cs-green,Hiding your identity is harder than just hiding your <a href=/wiki/Data_Collection_Techniques#IP>IP</a>. Tor Browser provides protection from <a href=/wiki/Data_Collection_Techniques#Browser_Fingerprinting>browser fingerprinting</a>.
 
