@@ -50,7 +50,6 @@ There are two options for accessing the SSH server. Choose one.
 
 {{Tab
 |type=section
-|linkid=os-nonqubes
 |active=true
 |addToClass=info-box
 |title= {{Headline|h=2|content=By IP Address}}
@@ -72,7 +71,6 @@ dig +short example.com
 
 {{Tab
 |type=section
-|linkid=ip-vs-dns
 |addToClass=info-box
 |title= {{Headline|h=2|content=By Domain Name}}
 |content=

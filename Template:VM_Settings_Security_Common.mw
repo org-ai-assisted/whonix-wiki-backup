@@ -4,9 +4,9 @@
 
 {{Tab
 |type=controller
-|linkid=1
 |content=
 {{Tab
+|linkid=os-qubes
 |title= === [[Qubes|{{q_project_name_short}}]] ===
 |image=[[File:Qubes-logo-icon.png|alt=]]
 |addToClass=info-box
@@ -16,6 +16,7 @@
 }} <!-- close tab: [[Qubes|{{q_project_name_short}}]] users -->
 
 {{Tab
+|linkid=os-nonqubes
 |title= === [[Non-Qubes-Whonix|{{non_q_project_name_short}}]] ===
 |image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |addToClass=info-box

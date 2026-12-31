@@ -817,10 +817,10 @@ Follow instructions for
 Platform specific. Select your platform.
 
 {{Tab
-|linkid=1
 |type=controller
 |content=
 {{Tab
+|linkid=os-nonqubes
 |title= === {{non_q_project_name_short}} ===
 |image=[[File:Whonix-logo-standard.svg.png|25px|alt=]]
 |addToClass=info-box
@@ -918,6 +918,7 @@ Other network management software is currently [[undocumented]].
 }}<!-- close tab non-qubes-whonix Network Setup -->
 
 {{Tab
+|linkid=os-qubes
 |title= === {{q_project_name_short}} ===
 |image=[[File:Qubes-logo-icon.png|25px|alt=]]
 |addToClass=info-box
