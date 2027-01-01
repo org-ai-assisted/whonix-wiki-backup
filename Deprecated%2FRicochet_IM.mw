@@ -38,6 +38,8 @@ In summary, the benefits of Ricochet IM include:
 
 === Add a Ricochet onion-grater Profile ===
 
+Newer versions of this profile contain no rules, because no known Ricochet version can use it. Enabling it then has no effect.
+
 In {{project_name_gateway_long}} (<code>{{project_name_gateway_vm}}</code>), onion-grater requires some adjustments.
 
 {{Control_Port_Filter_Python_Profile_Add

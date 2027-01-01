@@ -853,7 +853,7 @@ A contributor submitted a pull request for each problem: [https://github.com/blu
 |role=Ricochet Refresh developer
 }}
 
-[https://github.com/blueprint-freespeech/gosling Gosling] is the library used by the new Ricochet Refresh backend. It [https://github.com/blueprint-freespeech/gosling/issues/5 supports using the system Tor] since 2024, but Ricochet Refresh does not use that yet. In March 2026, the developer wrote:
+The new Ricochet Refresh backend uses the library <code>tor-interface</code> from the [https://github.com/blueprint-freespeech/gosling Gosling] repository. The library [https://github.com/blueprint-freespeech/gosling/issues/5 supports using the system Tor], but Ricochet Refresh does not use that yet. In March 2026, the developer wrote:
 
 {{quotation
 |quote=FYI support for this could be added in the current main branch now
