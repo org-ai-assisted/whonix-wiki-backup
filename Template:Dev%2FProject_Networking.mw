@@ -1244,6 +1244,35 @@ loads Whonix Firewall.
 
 If loading Whonix Firewall fails, creates
 <code>/run/anon-firewall/failed.status</code>.
+
+<!-- TODO: once the version with whonix-firewall-timesync is released: replace the path above and remove the word "Future". -->
+Future version of Whonix, not part of any release yet:
+
+* The status file is <code>/run/whonix_firewall/failed.status</code>.
+* Once the firewall or its lockdown is loaded, creates <code>/run/whonix_firewall/network-permitted.status</code>. This allows the network to start.
+=== /usr/lib/systemd/system/whonix-firewall-timesync.path ===
+
+Future version of Whonix, not part of any release yet.
+
+Blocks networking until sdwdate has set the clock. Disabled by default. See [[Network_Time_Synchronization#Block_Networking_until_sdwdate_Finishes|Block Networking until sdwdate Finishes]].
+=== /usr/lib/systemd/system/whonix-firewall-timesync.service ===
+
+Future version of Whonix, not part of any release yet.
+
+Replaces the time sync gate with the full firewall. Started by <code>whonix-firewall-timesync.path</code>, once sdwdate has set the clock.
+=== 30_whonix-firewall-fail-closed.conf ===
+
+Future version of Whonix, not part of any release yet.
+
+Fail Closed Mechanism. Does not start the network unless the Whonix firewall, or at least its lockdown ruleset, was loaded. Also covers Qubes-Whonix. Drop-in for the following systemd units:
+
+* <code>networking.service</code>
+* <code>ifup@.service</code>
+* <code>NetworkManager.service</code>
+* <code>systemd-networkd.service</code>
+* <code>qubes-network-uplink@.service</code>
+
+<!-- TODO: once the version with whonix-firewall-timesync is released: remove the chapter about 30_whonix-gw-firewall-fail-closed.conf, replaced by 30_whonix-firewall-fail-closed.conf. -->
 === /usr/lib/systemd/system/networking.service.d/30_whonix-gw-firewall-fail-closed.conf ===
 
 * [https://github.com/Whonix/whonix-firewall/blob/master/usr/lib/systemd/system/networking.service.d/30_whonix-gw-firewall-fail-closed.conf /usr/lib/systemd/system/networking.service.d/30_whonix-gw-firewall-fail-closed.conf]

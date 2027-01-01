@@ -374,6 +374,60 @@ https://phabricator.whonix.org/T533
 == Enable ==
 {{Testers-Only}}
 
+<!-- TODO: once the version with whonix-firewall-timesync is released: remove this version check, the heading "Future Version" and the chapter "Current Version". -->
+The instructions depend on the version of {{project_name_short}}. To check which one applies, run the following command.
+
+{{CodeSelect|code=
+systemctl cat whonix-firewall-timesync.path
+}}
+
+* If it shows the contents of a file: [[#Future Version|Future Version]].
+* If it reports <code>No files found</code>: [[#Current Version|Current Version]].
+
+=== Future Version ===
+This applies to a future version of {{project_name_short}}. It is not part of any release yet.
+
+From the next boot on, only sdwdate can connect through Tor until it has set the clock. Then the full firewall is loaded automatically. {{project_name_workstation_short}} stays blocked until both {{project_name_gateway_short}} and {{project_name_workstation_short}} have set their clock.
+
+<u>Note:</u> Not supported in combination with <code>VPN_FIREWALL=1</code> or <code>TUNNEL_FIREWALL_ENABLE=true</code>. Networking would stay blocked.
+
+{{Box|text=
+{{IconSet|h1|1}} Select where to apply the following steps.
+
+Platform specific.
+
+* [[Non-Qubes-Whonix|{{non_q_project_name_short}}]]: in ''both'' {{project_name_gateway_short}} and {{project_name_workstation_short}}.
+* [[Qubes|{{q_project_name_short}}]]: in ''both'' Templates, {{project_name_gateway_short}} (<code>{{project_name_gateway_template}}</code>) and {{project_name_workstation_short}} (<code>{{project_name_workstation_template}}</code>).
+
+{{IconSet|h1|2}} Remove the old setting, if it was ever added.
+
+Delete the line <code>firewall_mode="timesync-fail-closed"</code> from the files in the folders <code>/etc/whonix_firewall.d</code> and <code>/usr/local/etc/whonix_firewall.d</code>. Otherwise the firewall refuses to load and networking stays blocked.
+
+{{IconSet|h1|3}} Enable blocking.
+
+{{CodeSelect|code=
+sudo systemctl enable whonix-firewall-timesync.path
+}}
+
+{{IconSet|h1|4}} Have the changes take effect.
+
+Platform specific.
+
+* [[Non-Qubes-Whonix|{{non_q_project_name_short}}]]: restart {{project_name_gateway_short}} and {{project_name_workstation_short}}.
+* [[Qubes|{{q_project_name_short}}]]: shut down both Templates, then restart the App Qubes (<code>{{project_name_gateway_vm}}</code> and <code>{{project_name_workstation_vm}}</code>).
+}}
+
+To stop waiting for sdwdate and to disable blocking, run the following commands. In {{q_project_name_short}}, App Qubes use the setting of their Template after a restart, therefore disable it there, too.
+
+{{CodeSelect|code=
+sudo systemctl disable --now whonix-firewall-timesync.path
+}}
+
+{{CodeSelect|code=
+sudo systemctl restart whonix-firewall
+}}
+
+=== Current Version ===
 '''Broken!''' -> https://forums.whonix.org/t/whonix-firewall-firewall-mode/22855
 
 <u>Note:</u> The following instructions should be applied on {{project_name_gateway_short}} and inside {{project_name_workstation_short}}.

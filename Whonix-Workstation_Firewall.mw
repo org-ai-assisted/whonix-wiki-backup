@@ -64,6 +64,9 @@ It is only useful to prevent connections to Tor SocksPorts in timesync-fail-clos
 https://phabricator.whonix.org/T533#11025
 </ref>
 
+<!-- TODO: once the version with whonix-firewall-timesync is released: remove this chapter, the setting has no effect in {{project_name_workstation_short}} anymore. -->
+In a future version of {{project_name_short}}, this firewall mode and the effect of this setting in {{project_name_workstation_short}} are removed. This procedure will then no longer be needed. See [[Network_Time_Synchronization#Block_Networking_until_sdwdate_Finishes|Block Networking until sdwdate Finishes]] for the replacement.
+
 '''2.''' {{Firewall_Settings_Workstation}}
 
 '''3.''' Add.
@@ -148,6 +151,53 @@ Perform this action inside {{project_name_workstation_short}}.
 
 (In Qubes-Whonix: In Template.)
 
+<!-- TODO: once the version with whonix-firewall-timesync is released: remove this version check, the heading "Future Version" and the chapter "Current Version". -->
+The instructions depend on the version of {{project_name_short}}. To check which one applies, run the following command.
+
+{{CodeSelect|code=
+systemctl cat whonix-firewall-timesync.path
+}}
+
+* If it shows the contents of a file: [[#Future Version|Future Version]].
+* If it reports <code>No files found</code>: [[#Current Version|Current Version]].
+
+== Future Version ==
+This applies to a future version of {{project_name_short}}. It is not part of any release yet.
+
+In that version, the network only starts after <code>whonix-firewall</code> has run. Masking the service would therefore disable networking, too. Replace what the service does instead.
+
+{{Box|text=
+'''1.''' If the service was masked earlier, unmask it.
+
+{{CodeSelect|code=
+sudo systemctl unmask whonix-firewall
+}}
+
+'''2.''' Create folder <code>/etc/systemd/system/whonix-firewall.service.d</code>.
+
+{{CodeSelect|code=
+sudo mkdir -p /etc/systemd/system/whonix-firewall.service.d
+}}
+
+'''3.''' {{Open with root rights|filename=
+/etc/systemd/system/whonix-firewall.service.d/50_disable.conf
+}}
+
+'''4.''' Paste.
+
+{{CodeSelect|code=
+[Service]
+ExecStart=
+ExecStart=/usr/bin/mkdir --parents /run/whonix_firewall
+ExecStart=/usr/bin/touch /run/whonix_firewall/network-permitted.status
+}}
+
+'''5.''' Save and reboot.
+
+No firewall rules will load after rebooting.
+}}
+
+== Current Version ==
 {{CodeSelect|code=
 sudo systemctl mask whonix-firewall
 }}

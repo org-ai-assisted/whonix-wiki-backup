@@ -91,7 +91,7 @@ In many cases only developers, developers-alike and very technical users will be
 ! Any related, [https://forums.{{project_clearnet}} non-duplicate issues (bugs)]
 | None, but these resources are directly relevant:<br />
 * [https://github.com/{{project_name_short}}/sdwdate sdwdate]
-* [https://github.com/Whonix/whonix-firewall/blob/master/usr/lib/systemd/system/networking.service.d/30_whonix-gw-firewall-fail-closed.conf <code>30_whonix-gw-firewall-fail-closed.conf</code>]
+* [https://github.com/Whonix/whonix-firewall/blob/919cbd6973baddadbe5de26a5b292d3c031c22db/usr/lib/systemd/system/networking.service.d/30_whonix-gw-firewall-fail-closed.conf <code>30_whonix-gw-firewall-fail-closed.conf</code>]
 |}
 
 A detailed answer to a reported issue is more likely if:

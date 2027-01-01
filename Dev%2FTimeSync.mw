@@ -206,6 +206,19 @@ TODO: expand
 
 Network access will be limited to Tor and sdwdate until network time synchronization is done to prevent accidental traffic before that is done.
 
+<!-- TODO: once the version with whonix-firewall-timesync is released: remove the heading "Future Version" and the chapter "Current Version". -->
+=== Future Version ===
+This applies to a future version of {{project_name_short}}. It is not part of any release yet.
+
+* '''Setting:''' Blocking is enabled if the systemd unit <code>whonix-firewall-timesync.path</code> is enabled. There is no <code>firewall_mode</code> setting anymore.
+* '''Until the clock is set:''' As long as <code>/run/sdwdate/first_success</code> does not exist, <code>whonix_firewall</code> loads a small static nftables ruleset, the time sync gate, instead of the full firewall. This also applies if the firewall is reloaded manually.
+** {{project_name_gateway_short}}: only Tor itself can connect to the internet and only sdwdate can connect through Tor. Connections from {{project_name_workstation_short}} are blocked.
+** {{project_name_workstation_short}}: only sdwdate can connect through Tor.
+* '''After sdwdate succeeded:''' <code>whonix-firewall-timesync.path</code> notices <code>/run/sdwdate/first_success</code> and <code>whonix-firewall-timesync.service</code> restarts the firewall, which loads the full ruleset.
+* '''No gap:''' Both rulesets are self-contained. Each replaces the other in a single nftables transaction.
+* '''Failure:''' If loading fails, a lockdown ruleset that blocks all networking is loaded.
+
+=== Current Version ===
 {{project_name_short}} firewall runs in two different modes. After boot, it runs in <code>timesync-fail-closed mode</code>.
 
 <pre>
@@ -220,6 +233,7 @@ OK: Consecutive run during current boot, therefore running in full mode.
 OK: (Full torified network access allowed.)
 </pre>
 
+=== Testing ===
 Users are encouraged to test so we can enable it by default in the future.
 
 https://forums.whonix.org/t/testers-wanted-blocking-networking-until-sdwdate-finished-status-of-sdwdate-gui/5372/6
