@@ -338,11 +338,12 @@ Security-conscious, free software developers consider browsers as a poor and dan
 {{testers-only}}
 
 Tested in January 2027: {{project_name_long}} 18.2.4.3 for VirtualBox, Wahay 0.2, Mumble from Debian. Two {{project_name_workstation_short}} VMs behind the same {{project_name_gateway_short}} held a meeting, with sound in both directions. <ref>
-The sound was a test tone. Voice quality, delay, more than two participants and {{q_project_name_short}} were not tested.
+The sound was a test tone. Voice quality, delay, more than two participants and {{q_project_name_short}} were not tested. All steps were run in the USER session, with sudo unlocked for the test.
 </ref>
 
 Known limits:
 
+* Hosting does not work with onion-grater <code>3:14.4-1</code> from {{project_name_short}} 18.2.4.3. The test used a newer onion-grater with [[Dev/onion-grater#Wahay|two fixes]] that was not released at that time. The check below shows if the installed version has them.
 * The download cannot be verified properly. The Wahay project offers signatures, but calls its signing key a testing key. <ref>
 {{quotation
 |quote=Download CAD signing key (testing key at the moment):
@@ -358,6 +359,8 @@ Required on the {{project_name_gateway_short}} of the host. Joining a meeting wi
 
 {{onion-grater-warning}}
 
+Ensure the VM has sudo access first. If <code>PERSISTENT Mode | SYSMAINT Session</code> is available in some form, you must boot into this mode before these steps will work.
+
 '''1.''' Check that the installed onion-grater profile supports Wahay 0.2.
 
 On {{project_name_gateway_short}}.
@@ -366,9 +369,7 @@ On {{project_name_gateway_short}}.
 grep --count "Port=12321" /usr/share/doc/onion-grater-merger/examples/40_wahay.yml
 }}
 
-If the output is <code>0</code>, stop here. An onion-grater without support for Wahay 0.2 cannot load the profile and does not start any more. Then no application in any {{project_name_workstation_short}} can use the Tor control port. <ref>
-To undo it: <code>sudo onion-grater-remove 40_wahay</code>
-</ref>
+If the output is <code>0</code> or an error, stop here. Hosting would be rejected. With this profile, onion-grater <code>3:14.4-1</code> does not even start any more (tested). Then no application in any {{project_name_workstation_short}} can use the Tor control port. To undo it, run <code>sudo onion-grater-remove 40_wahay</code>.
 
 '''2.''' {{Control_Port_Filter_Python_Profile_Add
 |filename_new=40_wahay
@@ -399,9 +400,13 @@ Save.
 
 == Installation ==
 
+{{Manual_Software_Installation}}
+
 Inside {{project_name_workstation_short}}.
 
 '''1.''' Install Mumble and xclip.
+
+Ensure the VM has sudo access first. If <code>PERSISTENT Mode | SYSMAINT Session</code> is available in some form, you must boot into this mode before these steps will work.
 
 {{CodeSelect|code=
 sudo apt update
@@ -411,7 +416,13 @@ sudo apt update
 sudo apt install --no-install-recommends mumble xclip
 }}
 
-'''2.''' Download Wahay. <ref>
+'''2.''' Switch to the USER session.
+
+If the VM is booted into the SYSMAINT session, reboot into <code>PERSISTENT Mode | USER Session</code>. Do not download or start Wahay in the SYSMAINT session.
+
+'''3.''' Download Wahay. <ref>
+The tested file is build <code>2025-05-05-e007a4f</code> with the SHA-256 <code>6ff60914cdbb4f134260096c50b3d23d3485117f26f7268a70bfec120b00de48</code>. The link always leads to the latest build, so a different hash can also mean a newer version, which was not tested.
+</ref> <ref>
 The bundle for Debian 12 was also tested. It contains the same Wahay. Its own Mumble did not start, so Wahay used Mumble from Debian. It did not start its own Tor.
 </ref>
 
@@ -419,13 +430,13 @@ The bundle for Debian 12 was also tested. It contains the same Wahay. Its own Mu
 scurl-download https://wahay.org/downloads/wahay-latest
 }}
 
-'''3.''' Make it executable.
+'''4.''' Make it executable.
 
 {{CodeSelect|code=
 chmod u+x wahay-latest
 }}
 
-'''4.''' Start it.
+'''5.''' Start it.
 
 {{CodeSelect|code=
 ./wahay-latest
@@ -438,8 +449,9 @@ Wahay shows <code>Wahay is ready to use</code>. It uses Tor on {{project_name_ga
 '''Host:'''
 
 # Click <code>Host meeting</code>.
-# Click <code>Copy Meeting ID</code> and send the ID to the other participants.
+# Click <code>Copy Meeting ID</code>.
 # Enter a password in <code>Meeting password</code>.
+# Send the meeting ID and the password to the other participants over a secure channel. Anyone who has both can join.
 # Click <code>Start Meeting & Join</code>.
 # To end the meeting, click <code>Finish</code>, then <code>Yes</code>. Close Wahay.
 
@@ -453,11 +465,13 @@ On first use, Mumble shows a wizard to create a certificate. Keep <code>Automati
 
 Mumble may warn that the certificate of the server failed verification. <ref>
 The certificate is self-signed. Wahay tries to load it before it starts Mumble. The warning was shown in one of two test meetings.
-</ref> In this case, compare the <code>Server certificate digest</code> with the host over another secure channel. Click <code>Yes</code> only if it is the same.
+</ref> In this case, compare the <code>Server certificate digest</code> with the host over a secure channel. Click <code>Yes</code> only if it is the same. To see it, the host clicks the information button in the Mumble toolbar, then <code>View Certificate</code>. It is the value <code>Digest (SHA-1)</code>.
 
 If Mumble shows <code>Wrong password</code> to the host, enter the meeting password again. In the test, Wahay did not pass the password to the host's own Mumble.
 
-To speak, hold the right control key.
+To speak, hold the right control key. In VirtualBox, this is also the default Host Key, which VirtualBox keeps for itself. Change it first: <code>VirtualBox</code> &rarr; <code>Global Settings</code> &rarr; <code>Input</code> &rarr; <code>Host Key</code>. <ref>
+The test sent the key directly to the VM, without a VirtualBox window. Changing the Host Key was not tested.
+</ref>
 
 == Troubleshooting ==
 
