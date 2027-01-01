@@ -472,17 +472,10 @@ systemd-socket-proxyd is being used for creation of unix domain socket file
 to Whonix-Gateway port 9150.
 https://forums.whonix.org/t/tbbs-use-of-sockssocket-will-break-whonixs-tor-browser-implementation/19207
 https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/20111#note_2633535
-TODO: IPv6 - Networking and IPv6 might not be available when this runs.
-TODO: IPv6 - Needs testing.
-* <code># if [[ "$(ip -o addr show scope global | awk '{print $3}')" =~ inet6 ]]; then</code>
-* <code>#   export TOR_SOCKS_IPC_PATH="/run/anon-ws-disable-stacked-tor/::1_9150.sock"</code>
-* <code>#   export TOR_CONTROL_IPC_PATH="/run/anon-ws-disable-stacked-tor/::1_9151.sock"</code>
-* <code># else</code>
-* <code>#   export TOR_SOCKS_IPC_PATH="/run/anon-ws-disable-stacked-tor/127.0.0.1_9150.sock"</code>
-* <code>#   export TOR_CONTROL_IPC_PATH="/run/anon-ws-disable-stacked-tor/127.0.0.1_9151.sock"</code>
-* <code># fi</code>
-Using simpler, known stable implementation.
-TODO: Remove this if implementing the above.
+
+IPv4 is sufficient: this is only the connection to Whonix-Gateway. Tor's SocksPort
+there has 'IPv6Traffic', so IPv6 destinations are reachable through it as well.
+The control port is IPv4 only: onion-grater does not listen on IPv6.
 * <code>export TOR_SOCKS_IPC_PATH="/run/anon-ws-disable-stacked-tor/127.0.0.1_9150.sock"</code>
 * <code>export TOR_CONTROL_IPC_PATH="/run/anon-ws-disable-stacked-tor/127.0.0.1_9151.sock"</code>
 
