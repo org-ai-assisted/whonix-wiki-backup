@@ -1515,7 +1515,7 @@ Terms that are used in the following table are defined below:
 |-
 
 ! Ricochet IM <ref>https://en.wikipedia.org/wiki/Ricochet_%28software%29</ref> <ref name=torovertor />
-| {{No}} <ref>Ricochet has been broken since {{project_name_short}} 15 despite all efforts to fix it, see: [[Chat#Ricochet_IM|Ricochet IM]].</ref>
+| {{No}} <ref>Ricochet IM cannot work with any current Tor version, because it only supports v2 onion services. See: [[Chat#Ricochet_IM|Ricochet IM]].</ref>
 | style="background-color: {{Yellow}}"| Unsupported, but can be manually installed <ref>[https://gitlab.tails.boum.org/tails/tails/-/issues/5554 Tails wishlist].</ref>
 | {{BlueBackground}} Not applicable
 | ?

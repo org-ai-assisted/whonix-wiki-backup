@@ -813,21 +813,58 @@ Ricochet IM (original) is no longer recommended as a decentralized (server-less)
 https://github.com/ricochet-im/ricochet/issues/72
 </ref> <ref>
 https://github.com/ricochet-im/ricochet/issues/405
-</ref> Ricochet Refresh is [[Unsupported|unsupported]] since it was broken in {{project_name_short}} 15 [https://forums.whonix.org/t/ricochet-support/7174 despite all efforts to fix it]. A contributor submitted github pull requests <ref>
-* https://forums.whonix.org/t/ricochet-support/7174/56
-* https://github.com/blueprint-freespeech/ricochet-refresh/pull/101
-* https://github.com/blueprint-freespeech/ricochet-refresh/pull/102
-</ref> which were unfortunately rejected due to Ricochet Refresh's rewrite [https://github.com/blueprint-freespeech/gosling gosling] in development. [https://github.com/blueprint-freespeech/ricochet-refresh/commit/b0a274c07f0e8afd7b6727e3fe8428e1f9ad5249 The Ricochet Refresh was changed and Ricochet rewrite is now non-freedom software]. The [https://github.com/blueprint-freespeech/gosling/commit/27fe04db12f8d83d44e4c21d94a8331e8aa8b8f5 chosen license for gosling (a rewrite of Ricochet Refresh) is the same non-freedom software license] [https://www.gnu.org/licenses/license-list.html#comclause <code>Commons Clause</code>].
-
-{{Non-freedom-software}}
-
-An issue [https://github.com/blueprint-freespeech/ricochet-refresh/issues/153 Ricochet-Refresh is now proprietary] had been reported. According to the [https://github.com/blueprint-freespeech/ricochet-refresh/issues/153#issuecomment-1126821612 Ricochet-Refresh developer's reply] it seems unlikely that the license would be reverted to a Freedom Software license.
-
-<u>Update:</u> Was reverted? <ref>
-* [https://github.com/blueprint-freespeech/ricochet-refresh/pull/156 Adding Comment Headers and Making Changes for REUSE Compliance] has been closed without merge.
 </ref>
 
+It cannot work with any current Tor version, because it only supports v2 onion services. <ref>
+Ricochet IM requests [https://github.com/ricochet-im/ricochet/blob/a22c729b3e912794a8af65879ed1b38573385657/src/tor/AddOnionCommand.cpp#L59 <code>NEW:RSA1024</code>], which is a v2 onion service.
+{{quotation
+|quote=Tor no longer allows creating v2 services
+|source=[https://gitlab.torproject.org/tpo/core/tor/-/blob/7102877824d05ede173efa22c5dbe10e8109daf8/ReleaseNotes#L3073 Tor release notes, version 0.4.5.11]
+}}
+</ref> Before that, connections between two {{project_name_short}} users already failed in 2019. The [https://forums.whonix.org/t/ricochet-support/7174 cause was never found].
+
 ([[Deprecated/Ricochet IM|archived documentation]])
+
+=== Ricochet Refresh ===
+[https://www.ricochetrefresh.net/ Ricochet Refresh] is a maintained fork of Ricochet IM. It is [[Unsupported|unsupported]] in {{project_name_short}} for two reasons, as of version 3.0.48:
+
+* It always starts its own Tor and cannot use the Tor of {{project_name_gateway_short}}. <ref>
+Source code comment: [https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/src/libtego/source/tor/TorManager.cpp#L163 <code>// Launch a bundled Tor instance</code>]
+</ref>
+* It listens on <code>127.0.0.1</code> only, which {{project_name_gateway_short}} cannot reach. <ref>
+Source code: [https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/src/libtego/source/core/UserIdentity.cpp#L105 <code>listen(QHostAddress::LocalHost, 0)</code>]
+</ref>
+
+This is based on the source code. Version 3.0.48 was not tested in {{project_name_short}}. An [[onion-grater]] profile cannot fix this, because Ricochet Refresh never connects to onion-grater.
+
+A contributor submitted a pull request for each problem: [https://github.com/blueprint-freespeech/ricochet-refresh/pull/101 use the system Tor] and [https://github.com/blueprint-freespeech/ricochet-refresh/pull/102 listen address]. The Ricochet Refresh developer closed both without merging.
+
+{{quotation
+|quote=As I said, I have very little interest in adding and maintaining any more functionality to the current Ricochet-Refresh backend.
+|source=[https://github.com/blueprint-freespeech/ricochet-refresh/pull/101#issuecomment-1103093469 Pull request 101]
+|author=morganava
+|role=Ricochet Refresh developer
+}}
+
+{{quotation
+|quote=all work in this space should happen in Gosling.
+|source=[https://github.com/blueprint-freespeech/ricochet-refresh/pull/102#issuecomment-1098390786 Pull request 102]
+|author=morganava
+|role=Ricochet Refresh developer
+}}
+
+[https://github.com/blueprint-freespeech/gosling Gosling] is the library used by the new Ricochet Refresh backend. In March 2026, the developer wrote about using the system Tor:
+
+{{quotation
+|quote=FYI support for this could be added in the current main branch now
+|source=[https://github.com/blueprint-freespeech/ricochet-refresh/issues/2#issuecomment-4025039258 Issue 2]
+|author=morganava
+|role=Ricochet Refresh developer
+}}
+
+Ricochet Refresh and Gosling are Freedom Software. <ref>
+3-Clause BSD license: [https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/LICENSE Ricochet Refresh], [https://github.com/blueprint-freespeech/gosling/blob/11df30efb536b06f055b8ecc4efbf756543f04e8/LICENSE.md Gosling]. In 2022, the non-freedom [https://www.gnu.org/licenses/license-list.html#comclause <code>Commons Clause</code>] was [https://github.com/blueprint-freespeech/ricochet-refresh/commit/b0a274c07f0e8afd7b6727e3fe8428e1f9ad5249 added]. It is no longer part of either license.
+</ref>
 
 == TorChat ==
 

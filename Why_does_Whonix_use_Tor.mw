@@ -341,7 +341,7 @@ Tor provides:
 * and can also provide a <code>TransPort</code> that {{project_name_short}} requires.
 * <code>.onion</code> domain connectivity, which is required by [[sdwdate]].
 * Has <code>/etc/torrc'''.d'''</code> drop-in configuration snippet support.
-* Compatibility with Tor-friendly applications such as [[OnionShare]], cwtch, [[Bisq]], Ricochet IM, [[ZeroNet]], wahay, [[Bitcoin Core]].
+* Compatibility with Tor-friendly applications such as [[OnionShare]], cwtch, [[Bisq]], [[ZeroNet]], wahay, [[Bitcoin Core]].
 
 TODO: expand
 

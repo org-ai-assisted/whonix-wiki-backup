@@ -89,9 +89,8 @@ For some applications, this is impossible:
 
 * [[sdwdate]]
 * [[OnionShare|OnionShare]]
-* [[Chat#Ricochet_IM|Ricochet IM]]
 
-These applications can only talk to Tor [[Onion Services]] directly and cannot be configured to use the system default. Therefore you can only deactivate sdwdate and/or not use applications like OnionShare and Ricochet IM.
+These applications can only talk to Tor [[Onion Services]] directly and cannot be configured to use the system default. Therefore you can only deactivate sdwdate and/or not use applications like OnionShare.
 }}<noinclude>
 = Footnotes =
 <references />
