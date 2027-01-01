@@ -826,12 +826,12 @@ Ricochet IM requests [https://github.com/ricochet-im/ricochet/blob/a22c729b3e912
 ([[Deprecated/Ricochet IM|archived documentation]])
 
 === Ricochet Refresh ===
-[https://www.ricochetrefresh.net/ Ricochet Refresh] is a maintained fork of Ricochet IM. It is [[Unsupported|unsupported]] in {{project_name_short}} for two reasons, as of version 3.0.48:
+[https://www.ricochetrefresh.net/ Ricochet Refresh] is a maintained fork of Ricochet IM. It is [[Unsupported|unsupported]] in {{project_name_short}}. As of version 3.0.48:
 
-* It always starts its own Tor and cannot use the Tor of {{project_name_gateway_short}}. <ref>
+* It always starts its own Tor and cannot use the Tor of {{project_name_gateway_short}}. This would result in [[Tips_on_Remaining_Anonymous#Refrain_from_"Tor_over_Tor"_Scenarios|Tor over Tor]]. <ref>
 Source code comment: [https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/src/libtego/source/tor/TorManager.cpp#L163 <code>// Launch a bundled Tor instance</code>]
 </ref>
-* It listens on <code>127.0.0.1</code> only, which {{project_name_gateway_short}} cannot reach. <ref>
+* Even with the Tor of {{project_name_gateway_short}}, incoming connections would fail. It listens on <code>127.0.0.1</code> only, which {{project_name_gateway_short}} cannot reach. <ref>
 Source code: [https://github.com/blueprint-freespeech/ricochet-refresh/blob/a3b412993b016678b6ccd6c32fff999daa2c7d55/src/libtego/source/core/UserIdentity.cpp#L105 <code>listen(QHostAddress::LocalHost, 0)</code>]
 </ref>
 
@@ -853,7 +853,7 @@ A contributor submitted a pull request for each problem: [https://github.com/blu
 |role=Ricochet Refresh developer
 }}
 
-[https://github.com/blueprint-freespeech/gosling Gosling] is the library used by the new Ricochet Refresh backend. In March 2026, the developer wrote about using the system Tor:
+[https://github.com/blueprint-freespeech/gosling Gosling] is the library used by the new Ricochet Refresh backend. It [https://github.com/blueprint-freespeech/gosling/issues/5 supports using the system Tor] since 2024, but Ricochet Refresh does not use that yet. In March 2026, the developer wrote:
 
 {{quotation
 |quote=FYI support for this could be added in the current main branch now

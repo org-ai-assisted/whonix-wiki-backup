@@ -6,7 +6,7 @@
 
 <u>'''[[Unsupported]]. Ricochet IM cannot work with any current Tor version, because it only supports v2 onion services. See [[Chat#Ricochet_IM|Ricochet IM]].'''</u>
 
-The instructions below are archived and no longer functional. They do not apply to [[Chat#Ricochet_Refresh|Ricochet Refresh]], which does not work in {{project_name_short}} for other reasons.
+The instructions below are archived and no longer functional. They do not apply to [[Chat#Ricochet_Refresh|Ricochet Refresh]], which is unsupported in {{project_name_short}} for other reasons.
 
 For alternatives, see [[Chat]].
 
