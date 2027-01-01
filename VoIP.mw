@@ -329,6 +329,141 @@ Mumble (and mumble-server) connections pass through Tor's TransPort, but this sh
 
 Security-conscious, free software developers consider browsers as a poor and dangerous option for implementing privacy-critical software. Browsers have a large attack surface (numerous security holes) and lack adequate process isolation, which can lead to the theft of private encryption keys if malicious code is run.
 
+= Wahay =
+
+== Introduction ==
+
+[https://wahay.org/en/ Wahay] is an application for voice conferences without a central server. The host of a meeting runs a Mumble server as a Tor [[Onion Services|onion service]]. The other participants join it over Tor.
+
+{{testers-only}}
+
+Tested in January 2027: {{project_name_long}} 18.2.4.3 for VirtualBox, Wahay 0.2, Mumble from Debian. Two {{project_name_workstation_short}} VMs behind the same {{project_name_gateway_short}} held a meeting, with sound in both directions. <ref>
+The sound was a test tone. Voice quality, delay, more than two participants and {{q_project_name_short}} were not tested.
+</ref>
+
+Known limits:
+
+* The download cannot be verified properly. The Wahay project offers signatures, but calls its signing key a testing key. <ref>
+{{quotation
+|quote=Download CAD signing key (testing key at the moment):
+|source=[https://wahay.org/en/documentation/getting-started/installation/ Installation, Wahay]
+}}
+</ref>
+* A meeting works only with the default Mumble service port. With a different port in the Wahay settings, onion-grater rejects the meeting.
+* After the end of a meeting, Wahay keeps one local port open until it is closed.
+
+== {{project_name_gateway_short}} Settings ==
+
+Required on the {{project_name_gateway_short}} of the host. Joining a meeting without these settings is expected to work, but was not tested.
+
+{{onion-grater-warning}}
+
+'''1.''' Check that the installed onion-grater profile supports Wahay 0.2.
+
+On {{project_name_gateway_short}}.
+
+{{CodeSelect|code=
+grep --count "Port=12321" /usr/share/doc/onion-grater-merger/examples/40_wahay.yml
+}}
+
+If the output is <code>0</code>, stop here. An onion-grater without support for Wahay 0.2 cannot load the profile and does not start any more. Then no application in any {{project_name_workstation_short}} can use the Tor control port. <ref>
+To undo it: <code>sudo onion-grater-remove 40_wahay</code>
+</ref>
+
+'''2.''' {{Control_Port_Filter_Python_Profile_Add
+|filename_new=40_wahay
+}}
+
+== {{project_name_workstation_short}} Firewall Settings ==
+
+Required only for the host of a meeting.
+
+{{mbox
+| image   = [[File:Ambox_notice.png|40px|alt=Info]]
+| text    = Wahay picks random local ports from 10000 to 59999, therefore this whole range has to be opened. Any application in this {{project_name_workstation_short}} that listens on such a port on all network interfaces can then be reached by {{project_name_gateway_short}} and by other {{project_name_workstation_short}} VMs behind it. Use a separate {{project_name_workstation_short}} for Wahay. See [[Multiple Whonix-Workstation|Multiple {{project_name_workstation_short}}]].
+}}
+
+{{Box|text=
+{{Firewall_Settings_Workstation}}
+
+Add.
+
+{{CodeSelect|code=
+EXTERNAL_OPEN_PORTS+=" 10000-59999 "
+}}
+
+Save.
+
+{{Reload_Firewall_ws}}
+}}
+
+== Installation ==
+
+Inside {{project_name_workstation_short}}.
+
+'''1.''' Install Mumble and xclip.
+
+{{CodeSelect|code=
+sudo apt update
+}}
+
+{{CodeSelect|code=
+sudo apt install --no-install-recommends mumble xclip
+}}
+
+'''2.''' Download Wahay. <ref>
+The bundle for Debian 12 was also tested. It contains the same Wahay. Its own Mumble did not start, so Wahay used Mumble from Debian. It did not start its own Tor.
+</ref>
+
+{{CodeSelect|code=
+scurl-download https://wahay.org/downloads/wahay-latest
+}}
+
+'''3.''' Make it executable.
+
+{{CodeSelect|code=
+chmod u+x wahay-latest
+}}
+
+'''4.''' Start it.
+
+{{CodeSelect|code=
+./wahay-latest
+}}
+
+Wahay shows <code>Wahay is ready to use</code>. It uses Tor on {{project_name_gateway_short}}.
+
+== Meeting ==
+
+'''Host:'''
+
+# Click <code>Host meeting</code>.
+# Click <code>Copy Meeting ID</code> and send the ID to the other participants.
+# Enter a password in <code>Meeting password</code>.
+# Click <code>Start Meeting & Join</code>.
+# To end the meeting, click <code>Finish</code>, then <code>Yes</code>. Close Wahay.
+
+'''Participant:'''
+
+# Click <code>Join meeting</code>.
+# Enter the meeting ID and the password.
+# Click <code>Join this meeting</code>.
+
+On first use, Mumble shows a wizard to create a certificate. Keep <code>Automatic certificate creation</code> and continue.
+
+Mumble may warn that the certificate of the server failed verification. <ref>
+The certificate is self-signed. Wahay tries to load it before it starts Mumble. The warning was shown in one of two test meetings.
+</ref> In this case, compare the <code>Server certificate digest</code> with the host over another secure channel. Click <code>Yes</code> only if it is the same.
+
+If Mumble shows <code>Wrong password</code> to the host, enter the meeting password again. In the test, Wahay did not pass the password to the host's own Mumble.
+
+To speak, hold the right control key.
+
+== Troubleshooting ==
+
+* <code>510 Command filtered</code> when hosting: the onion-grater profile is not enabled, or a different Mumble service port is set.
+* A participant cannot connect: the firewall of the host's {{project_name_workstation_short}} is closed.
+
 = Asterisk VoIP Server over OpenVPN in Tor Hidden Service =
 
 == Introduction ==
