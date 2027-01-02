@@ -426,6 +426,8 @@ The tested file is build <code>2025-05-05-e007a4f</code> with the SHA-256 <code>
 The bundle for Debian 12 was also tested. It contains the same Wahay. Its own Mumble did not start, so Wahay used Mumble from Debian. It did not start its own Tor.
 </ref>
 
+If there is already a file <code>wahay-latest</code> in this folder, delete it first. Otherwise the new download is saved under a different name, and the next steps start the old version.
+
 {{CodeSelect|code=
 scurl-download https://wahay.org/downloads/wahay-latest
 }}
@@ -468,6 +470,10 @@ The certificate is self-signed. Wahay tries to load it before it starts Mumble. 
 </ref> In this case, compare the <code>Server certificate digest</code> with the host over a secure channel. Click <code>Yes</code> only if it is the same. To see it, the host clicks the information button in the Mumble toolbar, then <code>View Certificate</code>. It is the value <code>Digest (SHA-1)</code>.
 
 If Mumble shows <code>Wrong password</code> to the host, enter the meeting password again. In the test, Wahay did not pass the password to the host's own Mumble.
+
+In VirtualBox, the microphone is disabled by default in {{project_name_short}} VMs. Enable it before the meeting: menu of the VM window &rarr; <code>Devices</code> &rarr; <code>Audio</code> &rarr; <code>Audio Input</code>. Disable it again afterwards. <ref>
+Not tested. The test used a test tone instead of a microphone.
+</ref>
 
 To speak, hold the right control key. In VirtualBox, this is also the default Host Key, which VirtualBox keeps for itself. Change it first: <code>VirtualBox</code> &rarr; <code>Global Settings</code> &rarr; <code>Input</code> &rarr; <code>Host Key</code>. <ref>
 The test sent the key directly to the VM, without a VirtualBox window. Changing the Host Key was not tested.
